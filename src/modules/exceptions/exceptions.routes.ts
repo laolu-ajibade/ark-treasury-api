@@ -3,11 +3,13 @@ import { z } from "zod";
 import { authenticate } from "../../middlewares/auth.js";
 import { parseWithSchema } from "../../utils/zodHelper.js";
 import {
+  bulkDismissExceptionsSchema,
   exceptionFilterSchema,
   reprocessExceptionSchema,
   triageNoteSchema,
 } from "./schema/exceptions.schema.js";
 import {
+  bulkDismissExceptions,
   dismissException,
   listExceptions,
   reprocessUnmappedException,
@@ -23,6 +25,19 @@ export async function exceptionsRoutes(app: FastifyInstance): Promise<void> {
       const filters = parseWithSchema(exceptionFilterSchema, request.query);
       const items = await listExceptions(filters);
       return reply.success(items);
+    },
+  );
+
+  app.post(
+    "/bulk-dismiss",
+    { preHandler: [authenticate] },
+    async (request: FastifyRequest, reply: FastifyReply) => {
+      const body = parseWithSchema(bulkDismissExceptionsSchema, request.body);
+      const result = await bulkDismissExceptions(body.ids, body.note, {
+        id: request.user.sub,
+        email: request.user.email,
+      });
+      return reply.success(result, 200, `${result.dismissedCount} exceptions dismissed`);
     },
   );
 

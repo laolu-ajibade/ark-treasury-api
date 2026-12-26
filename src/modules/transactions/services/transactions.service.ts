@@ -93,6 +93,25 @@ export async function getPortfolioSummary(): Promise<PortfolioSummaryDto> {
 
   const openExceptionsCount = exceptions.reduce((sum, item) => sum + item._count._all, 0);
 
+  const trendMap = new Map<string, { inflows: number; outflows: number }>();
+  for (const tx of transactions) {
+    const dateWat = formatUtcToWat(tx.transactionTime).slice(0, 11);
+    const entry = trendMap.get(dateWat) ?? { inflows: 0, outflows: 0 };
+    const amt = Number(tx.amount);
+    if (tx.direction === "CREDIT") {
+      entry.inflows = roundMoney(entry.inflows + amt);
+    } else {
+      entry.outflows = roundMoney(entry.outflows + amt);
+    }
+    trendMap.set(dateWat, entry);
+  }
+  const dailyTrends = Array.from(trendMap.entries()).map(([dateWat, vals]) => ({
+    dateWat,
+    inflows: vals.inflows,
+    outflows: vals.outflows,
+    netCashFlow: roundMoney(vals.inflows - vals.outflows),
+  }));
+
   return {
     totalEstimatedBalance,
     totalBankReportedBalance: hasAnyBankReported ? totalBankReported : null,
@@ -109,6 +128,7 @@ export async function getPortfolioSummary(): Promise<PortfolioSummaryDto> {
       category: e.category,
       count: e._count._all,
     })),
+    dailyTrends,
     accounts: accountSummaries,
   };
 }
@@ -171,6 +191,8 @@ export async function listAllTransactions(params?: {
   pageSize?: number;
   direction?: "CREDIT" | "DEBIT";
   accountStatus?: "ACTIVE" | "DELETED";
+  dateFrom?: string;
+  dateTo?: string;
   search?: string;
   sort?: "asc" | "desc";
 }): Promise<{
@@ -185,8 +207,19 @@ export async function listAllTransactions(params?: {
   const sort = params?.sort ?? "desc";
   const q = params?.search?.trim();
 
+  const transactionTimeFilter =
+    params?.dateFrom || params?.dateTo
+      ? {
+          transactionTime: {
+            ...(params.dateFrom ? { gte: new Date(`${params.dateFrom}T00:00:00+01:00`) } : {}),
+            ...(params.dateTo ? { lte: new Date(`${params.dateTo}T23:59:59.999+01:00`) } : {}),
+          },
+        }
+      : {};
+
   const where = {
     ...(params?.direction ? { direction: params.direction } : {}),
+    ...transactionTimeFilter,
     ...(params?.accountStatus === "DELETED"
       ? { account: { deletedAt: { not: null } } }
       : params?.accountStatus === "ACTIVE"

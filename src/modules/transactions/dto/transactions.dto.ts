@@ -48,6 +48,12 @@ export interface PortfolioSummaryDto {
   openAlertsCount: number;
   openExceptionsCount: number;
   exceptionBreakdown: Array<{ category: string; count: number }>;
+  dailyTrends: Array<{
+    dateWat: string;
+    inflows: number;
+    outflows: number;
+    netCashFlow: number;
+  }>;
   accounts: Array<{
     id: string;
     entityName: string;

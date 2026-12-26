@@ -65,7 +65,11 @@ export async function recomputeAccountLedgerAndAlerts(
     }
 
     if (row.estimatedRunningBalance < liquidityFloor) {
-      const lowLiquidityMessage = `${account.entityName} (${account.accountMask}) estimated balance dropped to ₦${row.estimatedRunningBalance.toLocaleString("en-NG")} below floor ₦${liquidityFloor.toLocaleString("en-NG")} (${row.reference}).`;
+      const formattedBalance =
+        row.estimatedRunningBalance < 0
+          ? `- ₦${Math.abs(row.estimatedRunningBalance).toLocaleString("en-NG")}`
+          : `₦${row.estimatedRunningBalance.toLocaleString("en-NG")}`;
+      const lowLiquidityMessage = `${account.entityName} (${account.accountMask}) estimated balance dropped to ${formattedBalance} below floor ₦${liquidityFloor.toLocaleString("en-NG")} (${row.reference}).`;
       await tx.riskAlert.upsert({
         where: {
           accountId_transactionId_ruleType: {

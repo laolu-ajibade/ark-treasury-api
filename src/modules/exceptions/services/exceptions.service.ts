@@ -114,6 +114,43 @@ export async function dismissException(
   return mapException(updated);
 }
 
+export async function bulkDismissExceptions(
+  ids: string[],
+  note: string | undefined,
+  actor: { id: string; email: string },
+): Promise<{ dismissedCount: number }> {
+  const uniqueIds = [...new Set(ids)];
+
+  const dismissedCount = await prisma.$transaction(async (tx) => {
+    const result = await tx.exceptionRecord.updateMany({
+      where: {
+        id: { in: uniqueIds },
+        status: EXCEPTION_STATUS.OPEN,
+      },
+      data: {
+        status: EXCEPTION_STATUS.DISMISSED,
+        resolutionNote: note ?? "Bulk confirmed excluded from ledger",
+        resolvedAt: new Date(),
+      },
+    });
+
+    if (result.count > 0) {
+      await recordAuditLog(tx, {
+        actorId: actor.id,
+        actorEmail: actor.email,
+        action: AUDIT_ACTION.EXCEPTION_DISMISSED,
+        entityType: ENTITY_TYPE.EXCEPTION_RECORD,
+        entityId: uniqueIds[0],
+        metadataJson: { count: result.count, ids: uniqueIds },
+      });
+    }
+
+    return result.count;
+  });
+
+  return { dismissedCount };
+}
+
 export async function reprocessUnmappedException(
   id: string,
   accountId: string,

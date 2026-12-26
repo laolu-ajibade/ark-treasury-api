@@ -19,6 +19,14 @@ const ledgerQuerySchema = z.object({
 const allTransactionsQuerySchema = z.object({
   direction: z.enum(["CREDIT", "DEBIT"]).optional(),
   accountStatus: z.enum(["ACTIVE", "DELETED"]).optional(),
+  dateFrom: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
+  dateTo: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
   search: z.string().optional(),
   sort: z.enum(["asc", "desc"]).optional().default("desc"),
   page: z.coerce.number().int().min(1).optional().default(PAGINATION.DEFAULT_PAGE),

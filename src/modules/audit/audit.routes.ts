@@ -8,6 +8,14 @@ import { parseWithSchema } from "../../utils/zodHelper.js";
 
 const auditQuerySchema = z.object({
   action: z.string().optional(),
+  dateFrom: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
+  dateTo: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
   search: z.string().optional(),
   sort: z.enum(["asc", "desc"]).optional().default("desc"),
   page: z.coerce.number().int().min(1).optional().default(PAGINATION.DEFAULT_PAGE),
@@ -21,11 +29,25 @@ const auditQuerySchema = z.object({
 });
 
 async function listAuditLogs(request: FastifyRequest, reply: FastifyReply): Promise<FastifyReply> {
-  const { action, search, sort, page, pageSize } = parseWithSchema(auditQuerySchema, request.query);
+  const { action, dateFrom, dateTo, search, sort, page, pageSize } = parseWithSchema(
+    auditQuerySchema,
+    request.query,
+  );
   const q = search?.trim();
+
+  const createdAtFilter =
+    dateFrom || dateTo
+      ? {
+          createdAt: {
+            ...(dateFrom ? { gte: new Date(`${dateFrom}T00:00:00+01:00`) } : {}),
+            ...(dateTo ? { lte: new Date(`${dateTo}T23:59:59.999+01:00`) } : {}),
+          },
+        }
+      : {};
 
   const where = {
     ...(action ? { action } : {}),
+    ...createdAtFilter,
     ...(q
       ? {
           OR: [
