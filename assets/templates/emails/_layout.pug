@@ -1,0 +1,24 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= subject || appName
+  body(style="margin:0;padding:0;background-color:#F9F9FF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#181C24;")
+    table(role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F9F9FF;padding:32px 16px;")
+      tr
+        td(align="center")
+          table(role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #C3C5D7;border-radius:12px;overflow:hidden;")
+            tr
+              td(style="padding:24px 28px 16px 28px;border-bottom:1px solid #EBEDFA;")
+                table(role="presentation" cellpadding="0" cellspacing="0")
+                  tr
+                    td(style="vertical-align:middle;padding-right:10px;")
+                      img(src=logoUrl alt=appName width="28" height="28" style="display:block;border-radius:6px;")
+                    td(style="vertical-align:middle;font-size:16px;font-weight:700;color:#003FB1;letter-spacing:-0.2px;")= appName
+            tr
+              td(style="padding:28px;font-size:14px;line-height:22px;color:#181C24;")
+                block content
+            tr
+              td(style="padding:16px 28px;background-color:#F1F3FF;border-top:1px solid #EBEDFA;font-size:12px;color:#434654;")
+                | © 2026 #{appName} · WAT (UTC+01:00) · NGN Treasury Monitoring

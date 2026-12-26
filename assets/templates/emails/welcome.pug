@@ -1,0 +1,8 @@
+extends _layout.pug
+
+block content
+  h1(style="margin:0 0 12px 0;font-size:20px;font-weight:700;color:#181C24;") Welcome to #{appName}
+  p(style="margin:0 0 16px 0;color:#434654;")
+    | Hello #{fullName}, your treasury workspace is active. You can upload bank alert exports (.mbox, .csv, or screenshots), monitor liquidity thresholds, and query your verified NGN ledger.
+  div(style="margin:24px 0 8px 0;")
+    a(href=appUrl style="display:inline-block;padding:11px 20px;background-color:#003FB1;color:#FFFFFF;text-decoration:none;font-size:13px;font-weight:600;border-radius:8px;") Open #{appName}

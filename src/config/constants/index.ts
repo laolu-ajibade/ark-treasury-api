@@ -1,0 +1,111 @@
+export const CURRENCY = {
+  NGN: "NGN",
+} as const;
+
+export const TIMEZONE = {
+  WAT_OFFSET_HOURS: 1,
+  WAT_OFFSET_MS: 3_600_000,
+  WAT_LABEL: "WAT",
+  IANA_LAGOS: "Africa/Lagos",
+} as const;
+
+export const USER_ROLE = {
+  OPERATOR: "OPERATOR",
+  ADMIN: "ADMIN",
+} as const;
+
+export const EXPORT_FORMAT = {
+  MBOX: "MBOX",
+  CSV: "CSV",
+  IMAGE: "IMAGE",
+} as const;
+
+export const BATCH_STATUS = {
+  PROCESSING: "PROCESSING",
+  COMPLETED: "COMPLETED",
+  FAILED: "FAILED",
+} as const;
+
+export const TRANSACTION_DIRECTION = {
+  CREDIT: "CREDIT",
+  DEBIT: "DEBIT",
+} as const;
+
+export const EXCEPTION_CATEGORY = {
+  DUPLICATE_OR_RESEND: "DUPLICATE_OR_RESEND",
+  FAILED_ATTEMPT: "FAILED_ATTEMPT",
+  INCOMPLETE_OR_UNREADABLE: "INCOMPLETE_OR_UNREADABLE",
+  UNMAPPED_ACCOUNT: "UNMAPPED_ACCOUNT",
+  NON_TRANSACTION_NOTICE: "NON_TRANSACTION_NOTICE",
+} as const;
+
+export const EXCEPTION_STATUS = {
+  OPEN: "OPEN",
+  RESOLVED: "RESOLVED",
+  DISMISSED: "DISMISSED",
+} as const;
+
+export const RISK_RULE_TYPE = {
+  LOW_LIQUIDITY: "LOW_LIQUIDITY",
+  LARGE_OUTGOING_TRANSFER: "LARGE_OUTGOING_TRANSFER",
+} as const;
+
+export const ALERT_SEVERITY = {
+  WARNING: "WARNING",
+  CRITICAL: "CRITICAL",
+} as const;
+
+export const ALERT_STATUS = {
+  OPEN: "OPEN",
+  ACKNOWLEDGED: "ACKNOWLEDGED",
+  RESOLVED: "RESOLVED",
+} as const;
+
+export const AUDIT_ACTION = {
+  USER_SIGNUP: "USER_SIGNUP",
+  USER_LOGIN: "USER_LOGIN",
+  USER_PROFILE_UPDATED: "USER_PROFILE_UPDATED",
+  USER_PASSWORD_CHANGED: "USER_PASSWORD_CHANGED",
+  USER_PASSWORD_RESET: "USER_PASSWORD_RESET",
+  USER_AVATAR_UPDATED: "USER_AVATAR_UPDATED",
+  ACCOUNT_CREATED: "ACCOUNT_CREATED",
+  ACCOUNT_UPDATED: "ACCOUNT_UPDATED",
+  INGESTION_COMPLETED: "INGESTION_COMPLETED",
+  EXCEPTION_REPROCESSED: "EXCEPTION_REPROCESSED",
+  EXCEPTION_DISMISSED: "EXCEPTION_DISMISSED",
+  EXCEPTION_RESOLVED: "EXCEPTION_RESOLVED",
+  ALERT_ACKNOWLEDGED: "ALERT_ACKNOWLEDGED",
+  ALERT_RESOLVED: "ALERT_RESOLVED",
+} as const;
+
+export const ENTITY_TYPE = {
+  USER: "User",
+  ACCOUNT_REGISTRY: "AccountRegistry",
+  INGESTION_BATCH: "IngestionBatch",
+  EXCEPTION_RECORD: "ExceptionRecord",
+  RISK_ALERT: "RiskAlert",
+} as const;
+
+export const RATE_LIMIT = {
+  GLOBAL_MAX: 120,
+  GLOBAL_WINDOW: "1 minute",
+  AUTH_MAX: 20,
+  AUTH_WINDOW: "1 minute",
+} as const;
+
+export const GEMINI_CONFIG = {
+  PROVIDER_NAME: "gemini",
+  TIMEOUT_MS: 20_000,
+  MAX_NUMBERED_KEYS: 3,
+  PLACEHOLDER_VALUES: new Set(["", "your-api-key", "replace-me", "changeme", "none", "null"]),
+} as const;
+
+export const AVATAR_UPLOAD = {
+  MAX_BYTES: 5 * 1024 * 1024,
+  ALLOWED_MIME_TYPES: new Set(["image/jpeg", "image/png", "image/webp"]),
+  EXT_BY_MIME: {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+  } as Record<string, string>,
+} as const;

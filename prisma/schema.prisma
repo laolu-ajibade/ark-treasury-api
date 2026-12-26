@@ -1,0 +1,233 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ExportFormat {
+  MBOX
+  CSV
+  IMAGE
+}
+
+enum BatchStatus {
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum TransactionDirection {
+  CREDIT
+  DEBIT
+}
+
+enum ExceptionCategory {
+  DUPLICATE_OR_RESEND
+  FAILED_ATTEMPT
+  INCOMPLETE_OR_UNREADABLE
+  UNMAPPED_ACCOUNT
+  NON_TRANSACTION_NOTICE
+}
+
+enum ExceptionStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+enum RiskRuleType {
+  LOW_LIQUIDITY
+  LARGE_OUTGOING_TRANSFER
+}
+
+enum AlertSeverity {
+  WARNING
+  CRITICAL
+}
+
+enum AlertStatus {
+  OPEN
+  ACKNOWLEDGED
+  RESOLVED
+}
+
+model User {
+  id                  String         @id @default(cuid())
+  email               String         @unique
+  passwordHash        String
+  fullName            String
+  businessName        String         @default("Ark Treasury")
+  avatarUrl           String?
+  role                String         @default("OPERATOR")
+  isVerified          Boolean        @default(true)
+  otpCode             String?
+  otpExpiresAt        DateTime?
+  resetTokenHash      String?
+  resetTokenExpiresAt DateTime?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+  refreshTokens       RefreshToken[]
+  batches             IngestionBatch[]
+  auditLogs           AuditLog[]
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model AccountRegistry {
+  id                     String        @id @default(cuid())
+  entityName             String
+  bankName               String
+  senderDomains          String[]
+  accountMask            String
+  aliases                String[]
+  currency               String        @default("NGN")
+  openingBalance         Decimal       @db.Decimal(18, 2)
+  openingBalanceAsOf     DateTime
+  liquidityFloor         Decimal       @db.Decimal(18, 2)
+  largeOutgoingThreshold Decimal       @db.Decimal(18, 2)
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
+  transactions           Transaction[]
+  riskAlerts             RiskAlert[]
+
+  @@unique([bankName, accountMask])
+}
+
+model IngestionBatch {
+  id                    String            @id @default(cuid())
+  filename              String
+  fileHash              String
+  format                ExportFormat
+  status                BatchStatus       @default(PROCESSING)
+  totalEmails           Int               @default(0)
+  postedCount           Int               @default(0)
+  quarantinedCount      Int               @default(0)
+  skippedDuplicateCount Int               @default(0)
+  errorMessage          String?
+  uploadedById          String?
+  uploadedBy            User?             @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  createdAt             DateTime          @default(now())
+  completedAt           DateTime?
+  rawEmails             RawEmail[]
+  transactions          Transaction[]
+  exceptions            ExceptionRecord[]
+
+  @@index([createdAt])
+}
+
+model RawEmail {
+  id            String            @id @default(cuid())
+  batchId       String
+  batch         IngestionBatch    @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  messageId     String?
+  contentHash   String            @unique
+  fromAddress   String
+  toAddress     String?
+  subject       String
+  rawDateHeader String
+  sentAtUtc     DateTime
+  mimeType      String
+  rawTextBody   String
+  rawHtmlBody   String?
+  rawHeaders    String?
+  createdAt     DateTime          @default(now())
+  transactions  Transaction[]
+  exceptions    ExceptionRecord[]
+
+  @@index([batchId])
+  @@index([messageId])
+}
+
+model Transaction {
+  id                      String               @id @default(cuid())
+  accountId               String
+  account                 AccountRegistry      @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  rawEmailId              String
+  rawEmail                RawEmail             @relation(fields: [rawEmailId], references: [id], onDelete: Restrict)
+  batchId                 String
+  batch                   IngestionBatch       @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  reference               String
+  direction               TransactionDirection
+  amount                  Decimal              @db.Decimal(18, 2)
+  currency                String               @default("NGN")
+  counterparty            String
+  narration               String
+  transactionTime         DateTime
+  bankReportedBalance     Decimal?             @db.Decimal(18, 2)
+  estimatedRunningBalance Decimal              @db.Decimal(18, 2)
+  createdAt               DateTime             @default(now())
+  riskAlerts              RiskAlert[]
+
+  @@unique([accountId, reference, direction, amount, transactionTime])
+  @@index([accountId, transactionTime, reference])
+  @@index([rawEmailId])
+  @@index([batchId])
+}
+
+model ExceptionRecord {
+  id                   String            @id @default(cuid())
+  rawEmailId           String
+  rawEmail             RawEmail          @relation(fields: [rawEmailId], references: [id], onDelete: Restrict)
+  batchId              String
+  batch                IngestionBatch    @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  category             ExceptionCategory
+  status               ExceptionStatus   @default(OPEN)
+  reason               String
+  extractedPartialJson Json?
+  resolutionNote       String?
+  resolvedAt           DateTime?
+  createdAt            DateTime          @default(now())
+
+  @@index([category, status])
+  @@index([rawEmailId])
+  @@index([batchId])
+}
+
+model RiskAlert {
+  id             String          @id @default(cuid())
+  accountId      String
+  account        AccountRegistry @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  transactionId  String?
+  transaction    Transaction?    @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+  ruleType       RiskRuleType
+  severity       AlertSeverity
+  status         AlertStatus     @default(OPEN)
+  thresholdValue Decimal         @db.Decimal(18, 2)
+  observedValue  Decimal         @db.Decimal(18, 2)
+  message        String
+  triggeredAt    DateTime
+  acknowledgedAt DateTime?
+  resolvedAt     DateTime?
+  operatorNote   String?
+
+  @@unique([accountId, transactionId, ruleType])
+  @@index([accountId, status])
+  @@index([ruleType, status])
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  actorId      String?
+  actor        User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  actorEmail   String?
+  action       String
+  entityType   String
+  entityId     String
+  metadataJson Json?
+  createdAt    DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}

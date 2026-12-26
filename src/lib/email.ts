@@ -1,0 +1,57 @@
+import path from "node:path";
+import pug from "pug";
+import { Resend } from "resend";
+import { APPNAME, type EmailTemplateNames, getEmailAssetUrls } from "../config/constants/email.js";
+import { env } from "../config/env.js";
+import { logger } from "./logger.js";
+
+const TEMPLATES_DIR = path.resolve(process.cwd(), "assets/templates/emails");
+const resendClient = env.RESEND_API_KEY?.trim() ? new Resend(env.RESEND_API_KEY.trim()) : null;
+
+export function renderEmailTemplate(
+  template: EmailTemplateNames,
+  locals: Record<string, unknown>,
+): string {
+  const templatePath = path.join(TEMPLATES_DIR, `${template}.pug`);
+  const assets = getEmailAssetUrls();
+  return pug.renderFile(templatePath, {
+    appName: APPNAME,
+    ...assets,
+    ...locals,
+  });
+}
+
+export async function sendTemplatedEmail(
+  to: string,
+  subject: string,
+  template: EmailTemplateNames,
+  locals: Record<string, unknown>,
+): Promise<{ delivered: boolean }> {
+  const html = renderEmailTemplate(template, { subject, ...locals });
+
+  if (!resendClient || env.NODE_ENV === "test") {
+    logger.info({ to, template, mode: "dev_fallback" }, "email_skipped_no_key");
+    return { delivered: false };
+  }
+
+  try {
+    const result = await resendClient.emails.send({
+      from: `${APPNAME} <${env.RESEND_FROM_EMAIL}>`,
+      to: [to],
+      subject,
+      html,
+    });
+
+    if (result.error) {
+      logger.warn({ to, template, reason: result.error.message }, "email_delivery_fallback");
+      return { delivered: false };
+    }
+
+    logger.info({ to, template, id: result.data?.id }, "email_sent");
+    return { delivered: true };
+  } catch (err: unknown) {
+    const reason = err instanceof Error ? err.message : "unknown_email_error";
+    logger.warn({ to, template, reason }, "email_delivery_fallback");
+    return { delivered: false };
+  }
+}
