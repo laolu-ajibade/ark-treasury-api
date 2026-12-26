@@ -4,6 +4,7 @@ export interface TransactionDto {
   accountName: string;
   bankName: string;
   accountMask: string;
+  accountIsDeleted: boolean;
   rawEmailId: string;
   batchId: string;
   reference: string;

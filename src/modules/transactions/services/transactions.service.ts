@@ -10,7 +10,10 @@ import type {
 
 export async function getPortfolioSummary(): Promise<PortfolioSummaryDto> {
   const [accounts, transactions, openAlertsCount, exceptions] = await Promise.all([
-    prisma.accountRegistry.findMany({ orderBy: { entityName: "asc" } }),
+    prisma.accountRegistry.findMany({
+      where: { deletedAt: null },
+      orderBy: { entityName: "asc" },
+    }),
     prisma.transaction.findMany({
       orderBy: [{ transactionTime: "asc" }, { reference: "asc" }, { rawEmailId: "asc" }],
     }),
@@ -146,6 +149,7 @@ export async function listAccountTransactions(params: {
     accountName: account.entityName,
     bankName: account.bankName,
     accountMask: account.accountMask,
+    accountIsDeleted: Boolean(account.deletedAt),
     rawEmailId: row.rawEmailId,
     batchId: row.batchId,
     reference: row.reference,
@@ -160,6 +164,92 @@ export async function listAccountTransactions(params: {
     estimatedRunningBalance: Number(row.estimatedRunningBalance),
     hasRiskAlert: row._count.riskAlerts > 0,
   }));
+}
+
+export async function listAllTransactions(params?: {
+  page?: number;
+  pageSize?: number;
+  direction?: "CREDIT" | "DEBIT";
+  accountStatus?: "ACTIVE" | "DELETED";
+  search?: string;
+  sort?: "asc" | "desc";
+}): Promise<{
+  items: TransactionDto[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}> {
+  const page = Math.max(1, params?.page ?? 1);
+  const pageSize = Math.min(50, Math.max(1, params?.pageSize ?? 50));
+  const sort = params?.sort ?? "desc";
+  const q = params?.search?.trim();
+
+  const where = {
+    ...(params?.direction ? { direction: params.direction } : {}),
+    ...(params?.accountStatus === "DELETED"
+      ? { account: { deletedAt: { not: null } } }
+      : params?.accountStatus === "ACTIVE"
+        ? { account: { deletedAt: null } }
+        : {}),
+    ...(q
+      ? {
+          OR: [
+            { reference: { contains: q, mode: "insensitive" as const } },
+            { counterparty: { contains: q, mode: "insensitive" as const } },
+            { narration: { contains: q, mode: "insensitive" as const } },
+            { account: { entityName: { contains: q, mode: "insensitive" as const } } },
+            { account: { accountMask: { contains: q, mode: "insensitive" as const } } },
+          ],
+        }
+      : {}),
+  };
+
+  const [total, rows] = await Promise.all([
+    prisma.transaction.count({ where }),
+    prisma.transaction.findMany({
+      where,
+      orderBy: [{ transactionTime: sort }, { reference: sort }, { rawEmailId: sort }],
+      skip: (page - 1) * pageSize,
+      take: pageSize,
+      include: {
+        account: {
+          select: {
+            entityName: true,
+            bankName: true,
+            accountMask: true,
+            deletedAt: true,
+          },
+        },
+        _count: { select: { riskAlerts: true } },
+      },
+    }),
+  ]);
+
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const items = rows.map((row) => ({
+    id: row.id,
+    accountId: row.accountId,
+    accountName: row.account.entityName,
+    bankName: row.account.bankName,
+    accountMask: row.account.accountMask,
+    accountIsDeleted: Boolean(row.account.deletedAt),
+    rawEmailId: row.rawEmailId,
+    batchId: row.batchId,
+    reference: row.reference,
+    direction: row.direction,
+    amount: Number(row.amount),
+    currency: row.currency,
+    counterparty: row.counterparty,
+    narration: row.narration,
+    transactionTimeUtc: row.transactionTime.toISOString(),
+    transactionTimeWat: formatUtcToWat(row.transactionTime),
+    bankReportedBalance: row.bankReportedBalance !== null ? Number(row.bankReportedBalance) : null,
+    estimatedRunningBalance: Number(row.estimatedRunningBalance),
+    hasRiskAlert: row._count.riskAlerts > 0,
+  }));
+
+  return { items, total, page, pageSize, totalPages };
 }
 
 export async function getTransactionSourceEmail(transactionId: string): Promise<SourceEmailDto> {

@@ -64,6 +64,7 @@ describe("auth email flows integration", () => {
   const changedPasswordValue = "Password3!";
 
   afterAll(async () => {
+    await prisma.auditLog.deleteMany({ where: { actorEmail: testEmail } });
     await prisma.user.deleteMany({ where: { email: testEmail } });
   });
 

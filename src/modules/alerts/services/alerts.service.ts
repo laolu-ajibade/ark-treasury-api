@@ -19,7 +19,7 @@ function mapAlert(row: {
   acknowledgedAt: Date | null;
   resolvedAt: Date | null;
   operatorNote: string | null;
-  account: { entityName: string; accountMask: string };
+  account: { entityName: string; accountMask: string; deletedAt: Date | null };
   transaction: { reference: string } | null;
 }): RiskAlertDto {
   return {
@@ -27,6 +27,7 @@ function mapAlert(row: {
     accountId: row.accountId,
     accountName: row.account.entityName,
     accountMask: row.account.accountMask,
+    accountIsDeleted: Boolean(row.account.deletedAt),
     transactionId: row.transactionId,
     transactionReference: row.transaction?.reference ?? null,
     ruleType: row.ruleType,
@@ -56,7 +57,7 @@ export async function listAlerts(filters: {
     },
     orderBy: { triggeredAt: "desc" },
     include: {
-      account: { select: { entityName: true, accountMask: true } },
+      account: { select: { entityName: true, accountMask: true, deletedAt: true } },
       transaction: { select: { reference: true } },
     },
   });
@@ -84,7 +85,7 @@ export async function updateAlertStatus(
         ...(note !== undefined ? { operatorNote: note } : {}),
       },
       include: {
-        account: { select: { entityName: true, accountMask: true } },
+        account: { select: { entityName: true, accountMask: true, deletedAt: true } },
         transaction: { select: { reference: true } },
       },
     });

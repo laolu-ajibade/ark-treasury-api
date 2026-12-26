@@ -1,8 +1,10 @@
+import { randomInt } from "node:crypto";
 import { AUDIT_ACTION, CURRENCY, ENTITY_TYPE } from "../../../config/constants/index.js";
 import { ConflictError, NotFoundError } from "../../../lib/errors.js";
 import { prisma } from "../../../lib/prisma.js";
 import { roundMoney, toDecimalString } from "../../../utils/calculations.js";
 import { recordAuditLog } from "../../audit/services/audit.service.js";
+import { invalidateIntelligenceSummaryCache } from "../../intelligence/services/intelligence.service.js";
 import {
   notifyTriggeredRiskAlerts,
   recomputeAccountLedgerAndAlerts,
@@ -12,6 +14,7 @@ import type { CreateAccountInput, UpdateAccountInput } from "../schema/accounts.
 
 export async function listAccounts(): Promise<AccountDto[]> {
   const accounts = await prisma.accountRegistry.findMany({
+    where: { deletedAt: null },
     orderBy: { entityName: "asc" },
     include: {
       transactions: {
@@ -167,4 +170,94 @@ export async function updateAccount(
   const updated = all.find((a) => a.id === id);
   if (!updated) throw new NotFoundError("Account not found");
   return updated;
+}
+
+export async function deleteAccount(
+  id: string,
+  deleteRecords: boolean,
+  actor: { id: string; email: string },
+): Promise<{ deleted: true; mode: "cascade" | "archived"; label?: string }> {
+  const existing = await prisma.accountRegistry.findFirst({
+    where: { id, deletedAt: null },
+  });
+  if (!existing) {
+    throw new NotFoundError("Account not found");
+  }
+
+  const result = await prisma.$transaction(async (tx) => {
+    if (deleteRecords) {
+      await tx.riskAlert.deleteMany({ where: { accountId: id } });
+      const linkedTxs = await tx.transaction.findMany({
+        where: { accountId: id },
+        select: { rawEmailId: true },
+      });
+      const rawEmailIds = [...new Set(linkedTxs.map((t) => t.rawEmailId))];
+      await tx.transaction.deleteMany({ where: { accountId: id } });
+
+      if (rawEmailIds.length > 0) {
+        await tx.rawEmail.deleteMany({
+          where: {
+            id: { in: rawEmailIds },
+            transactions: { none: {} },
+            exceptions: { none: {} },
+          },
+        });
+      }
+
+      await tx.accountRegistry.delete({ where: { id } });
+
+      await recordAuditLog(tx, {
+        actorId: actor.id,
+        actorEmail: actor.email,
+        action: AUDIT_ACTION.ACCOUNT_DELETED,
+        entityType: ENTITY_TYPE.ACCOUNT_REGISTRY,
+        entityId: id,
+        metadataJson: { mode: "cascade", entityName: existing.entityName },
+      });
+
+      return { deleted: true as const, mode: "cascade" as const };
+    }
+
+    let archivedNumber = randomInt(100_000, 1_000_000);
+    let candidateMask = `DELETED-${archivedNumber}`;
+    while (
+      await tx.accountRegistry.findFirst({
+        where: { bankName: existing.bankName, accountMask: candidateMask },
+        select: { id: true },
+      })
+    ) {
+      archivedNumber = randomInt(100_000, 1_000_000);
+      candidateMask = `DELETED-${archivedNumber}`;
+    }
+    const archivedLabel = `Deleted Account #${archivedNumber}`;
+
+    await tx.accountRegistry.update({
+      where: { id },
+      data: {
+        entityName: archivedLabel,
+        accountMask: candidateMask,
+        senderDomains: [],
+        aliases: [],
+        deletedAt: new Date(),
+      },
+    });
+
+    await recordAuditLog(tx, {
+      actorId: actor.id,
+      actorEmail: actor.email,
+      action: AUDIT_ACTION.ACCOUNT_DELETED,
+      entityType: ENTITY_TYPE.ACCOUNT_REGISTRY,
+      entityId: id,
+      metadataJson: {
+        mode: "archived",
+        previousEntityName: existing.entityName,
+        archivedLabel,
+      },
+    });
+
+    return { deleted: true as const, mode: "archived" as const, label: archivedLabel };
+  });
+
+  invalidateIntelligenceSummaryCache();
+  return result;
 }

@@ -10,6 +10,7 @@ import {
   toDecimalString,
 } from "../../../utils/calculations.js";
 import { formatUtcToWat } from "../../../utils/timezone.js";
+import { invalidateIntelligenceSummaryCache } from "../../intelligence/services/intelligence.service.js";
 
 export async function recomputeAccountLedgerAndAlerts(
   tx: Prisma.TransactionClient,
@@ -142,6 +143,7 @@ export async function recomputeAccountLedgerAndAlerts(
     }
   }
 
+  invalidateIntelligenceSummaryCache();
   return newlyTriggered;
 }
 

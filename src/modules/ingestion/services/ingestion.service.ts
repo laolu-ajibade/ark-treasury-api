@@ -144,7 +144,9 @@ export async function ingestEmailExport(params: {
   try {
     await prisma.$transaction(
       async (tx) => {
-        const accounts = await tx.accountRegistry.findMany();
+        const accounts = await tx.accountRegistry.findMany({
+          where: { deletedAt: null },
+        });
         const affectedAccountIds = new Set<string>();
 
         for (const email of parsedEmails) {

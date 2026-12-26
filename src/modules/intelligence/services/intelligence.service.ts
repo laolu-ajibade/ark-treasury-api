@@ -11,11 +11,19 @@ import type {
   IntelligenceSummaryDto,
 } from "../dto/intelligence.dto.js";
 
+const SUMMARY_CACHE_TTL_MS = 60_000;
+let cachedSummary: { data: IntelligenceSummaryDto; updatedAt: number } | null = null;
+let activeSummaryRefreshPromise: Promise<IntelligenceSummaryDto> | null = null;
+
+export function invalidateIntelligenceSummaryCache(): void {
+  cachedSummary = null;
+}
+
 function formatNgn(amount: number): string {
   return `₦${amount.toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-export async function getIntelligenceSummary(): Promise<IntelligenceSummaryDto> {
+async function computeIntelligenceSummary(): Promise<IntelligenceSummaryDto> {
   const [summary, transactions] = await Promise.all([
     getPortfolioSummary(),
     prisma.transaction.findMany({
@@ -93,6 +101,47 @@ export async function getIntelligenceSummary(): Promise<IntelligenceSummaryDto> 
     narrativeSummary: deterministicNarrative,
     sourceMode: "deterministic",
   };
+}
+
+async function refreshIntelligenceSummarySingleFlight(): Promise<IntelligenceSummaryDto> {
+  if (activeSummaryRefreshPromise) {
+    return activeSummaryRefreshPromise;
+  }
+
+  activeSummaryRefreshPromise = (async () => {
+    try {
+      const data = await computeIntelligenceSummary();
+      cachedSummary = { data, updatedAt: Date.now() };
+      return data;
+    } finally {
+      activeSummaryRefreshPromise = null;
+    }
+  })();
+
+  return activeSummaryRefreshPromise;
+}
+
+export async function getIntelligenceSummary(
+  forceRefresh = false,
+): Promise<IntelligenceSummaryDto> {
+  const now = Date.now();
+  const isFresh = cachedSummary !== null && now - cachedSummary.updatedAt < SUMMARY_CACHE_TTL_MS;
+
+  if (cachedSummary && !forceRefresh) {
+    if (!isFresh) {
+      void refreshIntelligenceSummarySingleFlight().catch(() => {});
+    }
+    return cachedSummary.data;
+  }
+
+  try {
+    return await refreshIntelligenceSummarySingleFlight();
+  } catch (err: unknown) {
+    if (cachedSummary) {
+      return cachedSummary.data;
+    }
+    throw err;
+  }
 }
 
 export async function askIntelligence(params: {

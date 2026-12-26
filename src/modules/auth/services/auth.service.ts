@@ -242,13 +242,23 @@ export async function loginUser(app: FastifyInstance, input: LoginInput): Promis
     };
   }
 
-  await recordAuditLog(prisma, {
-    actorId: user.id,
-    actorEmail: user.email,
-    action: AUDIT_ACTION.USER_LOGIN,
-    entityType: ENTITY_TYPE.USER,
-    entityId: user.id,
+  const hasLoggedInBefore = await prisma.auditLog.findFirst({
+    where: {
+      actorId: user.id,
+      action: { in: [AUDIT_ACTION.USER_FIRST_LOGIN, AUDIT_ACTION.USER_LOGIN] },
+    },
+    select: { id: true },
   });
+
+  if (!hasLoggedInBefore) {
+    await recordAuditLog(prisma, {
+      actorId: user.id,
+      actorEmail: user.email,
+      action: AUDIT_ACTION.USER_FIRST_LOGIN,
+      entityType: ENTITY_TYPE.USER,
+      entityId: user.id,
+    });
+  }
 
   const { frontendUrl } = getEmailAssetUrls();
   await sendTemplatedEmail(user.email, `Welcome back to ${APPNAME}`, EmailTemplateNames.WELCOME, {

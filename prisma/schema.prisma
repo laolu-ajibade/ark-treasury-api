@@ -99,6 +99,7 @@ model AccountRegistry {
   largeOutgoingThreshold Decimal       @db.Decimal(18, 2)
   createdAt              DateTime      @default(now())
   updatedAt              DateTime      @updatedAt
+  deletedAt              DateTime?
   transactions           Transaction[]
   riskAlerts             RiskAlert[]
 

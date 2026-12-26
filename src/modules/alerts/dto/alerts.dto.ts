@@ -3,6 +3,7 @@ export interface RiskAlertDto {
   accountId: string;
   accountName: string;
   accountMask: string;
+  accountIsDeleted: boolean;
   transactionId: string | null;
   transactionReference: string | null;
   ruleType: string;

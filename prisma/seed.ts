@@ -24,7 +24,7 @@ const prisma = new PrismaClient({ adapter });
 async function main(): Promise<void> {
   const passwordHash = await bcrypt.hash("ArkTreasury2026!", 10);
 
-  await prisma.user.upsert({
+  const operator = await prisma.user.upsert({
     where: { email: "operator@arktreasury.example" },
     update: {
       passwordHash,
@@ -37,6 +37,24 @@ async function main(): Promise<void> {
       role: "OPERATOR",
     },
   });
+
+  const hasSignupLog = await prisma.auditLog.findFirst({
+    where: { actorId: operator.id, action: "USER_SIGNUP" },
+    select: { id: true },
+  });
+
+  if (!hasSignupLog) {
+    await prisma.auditLog.create({
+      data: {
+        actorId: operator.id,
+        actorEmail: operator.email,
+        action: "USER_SIGNUP",
+        entityType: "User",
+        entityId: operator.id,
+        metadataJson: { source: "seed", organizationName: "Ark Treasury" },
+      },
+    });
+  }
 
   const openingDate = new Date("2026-12-21T00:00:00+01:00");
 
