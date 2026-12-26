@@ -148,15 +148,28 @@ export async function getIntelligenceSummary(
   }
 }
 
-const GREETING_REGEX =
-  /^(hi|hello|hey|good\s+(morning|afternoon|evening)|howdy|greetings|yo|sup|thanks|thank\s+you|who\s+are\s+you|what\s+can\s+you\s+do)[\s!.,?]*$/i;
+const IDENTITY_PROMPT_REGEX = /^(who\s+are\s+you|what\s+can\s+you\s+do)[\s!.,?]*$/i;
+
+const GREETING_START_REGEX =
+  /^(hi+|hello+|hey+|good\s+(morning|afternoon|evening)|howdy|greetings|yo|sup|thanks|thank\s+you)\b/i;
+
+const TREASURY_QUERY_HINT_REGEX =
+  /\b(balance|liquidity|inflow|outflow|cash|alert|risk|quarantine|exception|account|transaction|transfer|debit|credit|horizon|alpha|txn\d+|hb\d+|floor|threshold|counterpart|summar|report|how\s+much|what|who|why|which|where|when|paid|pay|money|naira|ngn|bank|company|entity|amount|total|show|list|tell|explain|find|check)\b/i;
+
+function isConversationalGreeting(question: string): boolean {
+  const trimmed = question.trim();
+  if (IDENTITY_PROMPT_REGEX.test(trimmed)) return true;
+  if (!GREETING_START_REGEX.test(trimmed)) return false;
+  if (TREASURY_QUERY_HINT_REGEX.test(trimmed)) return false;
+  return trimmed.split(/\s+/).length <= 6;
+}
 
 export async function askIntelligence(params: {
   question: string;
   accountId?: string;
 }): Promise<IntelligenceAnswerDto> {
   const trimmedQuestion = params.question.trim();
-  if (GREETING_REGEX.test(trimmedQuestion)) {
+  if (isConversationalGreeting(trimmedQuestion)) {
     const isThanks = /^(thanks|thank\s+you)/i.test(trimmedQuestion);
     return {
       question: params.question,
