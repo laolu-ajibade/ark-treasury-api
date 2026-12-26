@@ -9,6 +9,9 @@ on:
 jobs:
   lint:
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/ark_treasury_lint?schema=public
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/ark_treasury_lint?schema=public
     steps:
       - uses: actions/checkout@v4
 
