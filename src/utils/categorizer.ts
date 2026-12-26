@@ -1,13 +1,4 @@
-export type BusinessCategory =
-  | "Sales & Receivables"
-  | "Export Proceeds"
-  | "Supplier & Inventory"
-  | "Logistics & Freight"
-  | "Payroll & Operations"
-  | "Loan & Financing"
-  | "Tax & Statutory"
-  | "Inter-Account / Capital"
-  | "General Treasury";
+import type { BusinessCategory } from "../types/index.js";
 
 /**
  * Deterministically classifies a verified transaction into a treasury business activity.

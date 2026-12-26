@@ -1,5 +1,16 @@
 export type UserRole = "OPERATOR" | "ADMIN";
 
+export type BusinessCategory =
+  | "Sales & Receivables"
+  | "Export Proceeds"
+  | "Supplier & Inventory"
+  | "Logistics & Freight"
+  | "Payroll & Operations"
+  | "Loan & Financing"
+  | "Tax & Statutory"
+  | "Inter-Account / Capital"
+  | "General Treasury";
+
 export interface JwtPayload {
   sub: string;
   email: string;

@@ -66,9 +66,10 @@ AFTER EVERY CODE CHANGE, WITHOUT EXCEPTION, YOU MUST:
   - Use `prisma.$transaction` for multi-step mutations (e.g., posting an `IngestionBatch` + `RawEmail` + `Transaction` / `ExceptionRecord`, recalculating running balances + generating `RiskAlert`s + writing an `AuditLog`).
   - Relations to critical financial data must use `onDelete: Restrict` where applicable.
 
-- **EMAIL EXPORT INGESTION & UPLOAD VALIDATION:**
-  - Accept `.mbox` and `.csv` files via `@fastify/multipart` with strict file-type and size limits configured in `env.ts`.
+- **EMAIL & STATEMENT INGESTION & UPLOAD VALIDATION:**
+  - Accept `.mbox`, `.csv` (email export and structured bank statement CSVs), and bank alert screenshots (`.png`, `.jpg`, `.webp`) via `@fastify/multipart` with strict file-type and size limits configured in `env.ts`.
   - Normalize all timestamps from `WAT (UTC+01:00)` to UTC on write and convert back to `WAT` in presentation/intelligence outputs where needed.
+  - Categorize posted transactions deterministically via `categorizeBusinessActivity()` (`src/utils/categorizer.ts`) and compute 7/30-day cash flow forecasts, statistical debit anomalies (`>2σ`), and loan repayment monitoring in `getPortfolioSummary()`.
 
 ---
 
@@ -85,9 +86,10 @@ AFTER EVERY CODE CHANGE, WITHOUT EXCEPTION, YOU MUST:
 | Validation | Zod |
 | Testing | Vitest |
 | Code Quality | Biome (linting + formatting) |
-| Uploads | `@fastify/multipart` (`.mbox` & `.csv` ingestion) |
-| Parsing | Custom RFC-4155 `.mbox`/MIME & `.csv` parsers + HTML cleaner |
-| Intelligence | Grounded DB-backed analytics + optional LLM synthesis with deterministic fallback |
+| Uploads | `@fastify/multipart` (`.mbox`, `.csv`, & screenshot OCR ingestion) |
+| Parsing | Custom RFC-4155 `.mbox`/MIME, `.csv` (email + bank statement) parsers, HTML cleaner, & Gemini screenshot extractor |
+| Email | `resend` + Pug templates (`otp.pug`, `welcome.pug`, `password_reset.pug`, `risk_alert.pug`) |
+| Intelligence | Grounded DB-backed analytics, forecast/anomaly/loan signals, & Gemini multi-key synthesis with deterministic fallback |
 
 ---
 
