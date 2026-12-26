@@ -80,4 +80,28 @@ describe("200-email synthetic dataset parsing & cross-format deduplication", () 
     expect(incompleteCount).toBeGreaterThan(0);
     expect(unmappedCount).toBeGreaterThan(0);
   });
+
+  it("parses structured bank statement CSV rows into valid extractable ledger entries", () => {
+    const statementCsv = [
+      "Date,Account,Reference,Description,Debit,Credit,Balance",
+      "2026-12-26 10:00 WAT,*1234,STMT001,Customer settlement,,2500000,10500000",
+      "2026-12-26 14:15 WAT,*1234,STMT002,Vendor payout,1200000,,9300000",
+    ].join("\n");
+
+    const parsed = parseCsvEmails(statementCsv);
+    expect(parsed).toHaveLength(2);
+
+    const first = extractBankAlertFields(parsed[0]);
+    expect(first.direction).toBe("CREDIT");
+    expect(first.amount).toBe(2_500_000);
+    expect(first.bankReportedBalance).toBe(10_500_000);
+    expect(first.accountMask).toBe("*1234");
+    expect(first.reference).toBe("STMT001");
+
+    const second = extractBankAlertFields(parsed[1]);
+    expect(second.direction).toBe("DEBIT");
+    expect(second.amount).toBe(1_200_000);
+    expect(second.bankReportedBalance).toBe(9_300_000);
+    expect(second.reference).toBe("STMT002");
+  });
 });

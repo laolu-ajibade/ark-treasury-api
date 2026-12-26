@@ -13,6 +13,7 @@ export interface TransactionDto {
   currency: string;
   counterparty: string;
   narration: string;
+  businessCategory: string;
   transactionTimeUtc: string;
   transactionTimeWat: string;
   bankReportedBalance: number | null;
@@ -54,6 +55,38 @@ export interface PortfolioSummaryDto {
     outflows: number;
     netCashFlow: number;
   }>;
+  cashFlowForecast: {
+    activeDays: number;
+    avgDailyInflow: number;
+    avgDailyOutflow: number;
+    avgDailyNet: number;
+    projected7DayNet: number;
+    projected30DayNet: number;
+    projected30DayBalance: number;
+  };
+  adaptiveAnomalies: Array<{
+    transactionId: string;
+    reference: string;
+    accountName: string;
+    amount: number;
+    baselineAverage: number;
+    ratio: number;
+    timestampWat: string;
+  }>;
+  loanRepayments: {
+    totalRepaid: number;
+    repaymentCount: number;
+    latestRepaymentAtWat: string | null;
+    items: Array<{
+      transactionId: string;
+      reference: string;
+      accountName: string;
+      counterparty: string;
+      amount: number;
+      direction: "CREDIT" | "DEBIT";
+      timestampWat: string;
+    }>;
+  };
   accounts: Array<{
     id: string;
     entityName: string;

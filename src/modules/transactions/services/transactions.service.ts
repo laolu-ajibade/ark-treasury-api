@@ -1,6 +1,7 @@
 import { NotFoundError } from "../../../lib/errors.js";
 import { prisma } from "../../../lib/prisma.js";
 import { roundMoney } from "../../../utils/calculations.js";
+import { categorizeBusinessActivity } from "../../../utils/categorizer.js";
 import { formatUtcToWat } from "../../../utils/timezone.js";
 import type {
   PortfolioSummaryDto,
@@ -105,12 +106,90 @@ export async function getPortfolioSummary(): Promise<PortfolioSummaryDto> {
     }
     trendMap.set(dateWat, entry);
   }
-  const dailyTrends = Array.from(trendMap.entries()).map(([dateWat, vals]) => ({
-    dateWat,
-    inflows: vals.inflows,
-    outflows: vals.outflows,
-    netCashFlow: roundMoney(vals.inflows - vals.outflows),
-  }));
+  const dailyTrends = Array.from(trendMap.entries())
+    .slice(-14)
+    .map(([dateWat, vals]) => ({
+      dateWat,
+      inflows: vals.inflows,
+      outflows: vals.outflows,
+      netCashFlow: roundMoney(vals.inflows - vals.outflows),
+    }));
+
+  const activeDays = Math.max(1, trendMap.size);
+  const avgDailyInflow = transactions.length > 0 ? roundMoney(totalInflows / activeDays) : 0;
+  const avgDailyOutflow = transactions.length > 0 ? roundMoney(totalOutflows / activeDays) : 0;
+  const avgDailyNet = roundMoney(avgDailyInflow - avgDailyOutflow);
+  const projected7DayNet = roundMoney(avgDailyNet * 7);
+  const projected30DayNet = roundMoney(avgDailyNet * 30);
+  const cashFlowForecast = {
+    activeDays: trendMap.size,
+    avgDailyInflow,
+    avgDailyOutflow,
+    avgDailyNet,
+    projected7DayNet,
+    projected30DayNet,
+    projected30DayBalance: roundMoney(totalEstimatedBalance + projected30DayNet),
+  };
+
+  const accountNameMap = new Map(
+    accounts.map((acc) => [acc.id, `${acc.entityName} (${acc.accountMask})`]),
+  );
+
+  const adaptiveAnomalies: PortfolioSummaryDto["adaptiveAnomalies"] = [];
+  for (const acc of accounts) {
+    const debits = transactions
+      .filter((t) => t.accountId === acc.id && t.direction === "DEBIT")
+      .map((t) => ({ tx: t, amount: Number(t.amount) }));
+    if (debits.length < 3) continue;
+    const mean = debits.reduce((sum, d) => sum + d.amount, 0) / debits.length;
+    const varianceSq = debits.reduce((sum, d) => sum + (d.amount - mean) ** 2, 0) / debits.length;
+    const stdDev = Math.sqrt(varianceSq);
+    const adaptiveCutoff = mean + 2 * stdDev;
+
+    for (const item of debits) {
+      if (mean > 0 && item.amount > adaptiveCutoff && item.amount >= mean * 2) {
+        adaptiveAnomalies.push({
+          transactionId: item.tx.id,
+          reference: item.tx.reference,
+          accountName: `${acc.entityName} (${acc.accountMask})`,
+          amount: item.amount,
+          baselineAverage: roundMoney(mean),
+          ratio: Number((item.amount / mean).toFixed(1)),
+          timestampWat: formatUtcToWat(item.tx.transactionTime),
+        });
+      }
+    }
+  }
+  adaptiveAnomalies.sort((a, b) => b.ratio - a.ratio);
+
+  const loanItems = transactions
+    .filter(
+      (tx) =>
+        categorizeBusinessActivity(tx.counterparty, tx.narration, tx.direction) ===
+        "Loan & Financing",
+    )
+    .map((tx) => ({
+      transactionId: tx.id,
+      reference: tx.reference,
+      accountName: accountNameMap.get(tx.accountId) ?? "Archived account",
+      counterparty: tx.counterparty,
+      amount: Number(tx.amount),
+      direction: tx.direction,
+      timestampWat: formatUtcToWat(tx.transactionTime),
+    }));
+
+  const totalRepaid = roundMoney(
+    loanItems
+      .filter((item) => item.direction === "DEBIT")
+      .reduce((sum, item) => sum + item.amount, 0),
+  );
+  const loanRepayments = {
+    totalRepaid,
+    repaymentCount: loanItems.length,
+    latestRepaymentAtWat:
+      loanItems.length > 0 ? loanItems[loanItems.length - 1].timestampWat : null,
+    items: loanItems.slice(-10).reverse(),
+  };
 
   return {
     totalEstimatedBalance,
@@ -129,6 +208,9 @@ export async function getPortfolioSummary(): Promise<PortfolioSummaryDto> {
       count: e._count._all,
     })),
     dailyTrends,
+    cashFlowForecast,
+    adaptiveAnomalies: adaptiveAnomalies.slice(0, 8),
+    loanRepayments,
     accounts: accountSummaries,
   };
 }
@@ -178,6 +260,7 @@ export async function listAccountTransactions(params: {
     currency: row.currency,
     counterparty: row.counterparty,
     narration: row.narration,
+    businessCategory: categorizeBusinessActivity(row.counterparty, row.narration, row.direction),
     transactionTimeUtc: row.transactionTime.toISOString(),
     transactionTimeWat: formatUtcToWat(row.transactionTime),
     bankReportedBalance: row.bankReportedBalance !== null ? Number(row.bankReportedBalance) : null,
@@ -275,6 +358,7 @@ export async function listAllTransactions(params?: {
     currency: row.currency,
     counterparty: row.counterparty,
     narration: row.narration,
+    businessCategory: categorizeBusinessActivity(row.counterparty, row.narration, row.direction),
     transactionTimeUtc: row.transactionTime.toISOString(),
     transactionTimeWat: formatUtcToWat(row.transactionTime),
     bankReportedBalance: row.bankReportedBalance !== null ? Number(row.bankReportedBalance) : null,
