@@ -393,7 +393,12 @@ export async function ingestEmailExport(params: {
       { timeout: 120_000, maxWait: 10_000 },
     );
 
-    await notifyTriggeredRiskAlerts(triggeredAlerts, params.actor?.email);
+    void notifyTriggeredRiskAlerts(triggeredAlerts, params.actor?.email).catch((err: unknown) => {
+      logger.warn(
+        { err: err instanceof Error ? err.message : "Email notification failed" },
+        "risk_alert_email_dispatch_failed",
+      );
+    });
   } catch (error: unknown) {
     const errMsg = error instanceof Error ? error.message : "Ingestion failed";
     await prisma.ingestionBatch.update({
