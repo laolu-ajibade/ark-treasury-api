@@ -8,12 +8,35 @@ import { logger } from "./logger.js";
 
 const EMAIL_SCHEMA = z.string().trim().email();
 
+const SYNTHETIC_DOMAIN_SUFFIXES = [
+  ".example",
+  ".test",
+  ".invalid",
+  ".localhost",
+  "example.com",
+  "example.net",
+  "example.org",
+];
+
 /**
  * Validates that a recipient email address has a valid format before attempting delivery.
  */
 export function isValidEmail(email: string | null | undefined): boolean {
   if (!email) return false;
   return EMAIL_SCHEMA.safeParse(email).success;
+}
+
+/**
+ * Returns true for RFC-2606 / synthetic test domains that cannot receive live emails.
+ */
+export function isSyntheticEmailDomain(email: string): boolean {
+  const atIdx = email.lastIndexOf("@");
+  if (atIdx < 0) return false;
+  const domain = email
+    .slice(atIdx + 1)
+    .trim()
+    .toLowerCase();
+  return SYNTHETIC_DOMAIN_SUFFIXES.some((suffix) => domain === suffix || domain.endsWith(suffix));
 }
 
 const TEMPLATES_DIR = path.resolve(process.cwd(), "assets/templates/emails");
@@ -48,6 +71,11 @@ export async function sendTemplatedEmail(
 
   if (!resendClient || env.NODE_ENV === "test") {
     logger.info({ to: normalizedTo, template, mode: "dev_fallback" }, "email_skipped_no_key");
+    return { delivered: false };
+  }
+
+  if (env.NODE_ENV === "production" && isSyntheticEmailDomain(normalizedTo)) {
+    logger.info({ to: normalizedTo, template }, "email_skipped_synthetic_domain");
     return { delivered: false };
   }
 

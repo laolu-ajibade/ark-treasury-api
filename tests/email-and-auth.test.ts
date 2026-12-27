@@ -1,7 +1,12 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { buildApp } from "../src/app.js";
 import { EmailTemplateNames } from "../src/config/constants/email.js";
-import { isValidEmail, renderEmailTemplate, sendTemplatedEmail } from "../src/lib/email.js";
+import {
+  isSyntheticEmailDomain,
+  isValidEmail,
+  renderEmailTemplate,
+  sendTemplatedEmail,
+} from "../src/lib/email.js";
 import { prisma } from "../src/lib/prisma.js";
 
 describe("email templates & sender", () => {
@@ -80,6 +85,10 @@ describe("email templates & sender", () => {
     expect(isValidEmail("operator@arktreasury.example")).toBe(true);
     expect(isValidEmail("not-an-email")).toBe(false);
     expect(isValidEmail("")).toBe(false);
+
+    expect(isSyntheticEmailDomain("operator@arktreasury.example")).toBe(true);
+    expect(isSyntheticEmailDomain("qa@bank-a.test")).toBe(true);
+    expect(isSyntheticEmailDomain("user@gmail.com")).toBe(false);
 
     const res = await sendTemplatedEmail(
       "invalid-email",
