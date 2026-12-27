@@ -260,12 +260,6 @@ export async function loginUser(app: FastifyInstance, input: LoginInput): Promis
     });
   }
 
-  const { frontendUrl } = getEmailAssetUrls();
-  await sendTemplatedEmail(user.email, `Welcome back to ${APPNAME}`, EmailTemplateNames.WELCOME, {
-    fullName: user.fullName,
-    appUrl: `${frontendUrl}/dashboard`,
-  });
-
   return issueTokens(app, user);
 }
 
