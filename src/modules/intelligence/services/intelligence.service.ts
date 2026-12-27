@@ -175,7 +175,7 @@ export async function askIntelligence(params: {
       question: params.question,
       answer: isThanks
         ? "You're welcome! Let me know if you'd like to check any account balances, cash flows, risk alerts, or transaction references."
-        : "Hello! I'm Franca, your Ark Treasury assistant. Ask me about verified account balances, cash inflows and outflows, liquidity floor breaches, risk alerts, or specific transaction references.",
+        : "Hello! I'm Lumi, your Ark Treasury assistant. Ask me about verified account balances, cash inflows and outflows, liquidity floor breaches, risk alerts, or specific transaction references.",
       citations: [],
       sourceMode: "deterministic",
     };
@@ -249,7 +249,7 @@ export async function askIntelligence(params: {
   ].join("\n");
 
   const systemInstruction = [
-    "You are Franca, Ark Treasury's Financial Intelligence assistant.",
+    "You are Lumi, Ark Treasury's Financial Intelligence assistant.",
     "Answer ONLY using the verified database facts provided in the context.",
     "NEVER invent amounts, dates, or transactions. Quarantined emails are excluded from posted cash flow.",
     "Always cite exact transaction references (e.g. TXN062, HB064) and WAT timestamps when referencing specific transfers.",
