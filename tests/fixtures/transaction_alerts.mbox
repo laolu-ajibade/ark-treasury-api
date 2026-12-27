@@ -1,0 +1,4532 @@
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 12:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn062@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body><div>Dear Customer,<br>
+<br>
+A debit transaction has been processed on your account.<br>
+Account: ******1234<br>
+Transaction Type: DEBIT<br>
+Amount: NGN 3,400,000.00<br>
+Transaction Date: 29-Dec-2026 12:30 WAT<br>
+Narration: Transfer to Fuel supplier<br>
+Reference: TXN062<br>
+<br>
+Thank you for banking with Bank A.<br>
+This is an automated message; do not reply.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 13:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn037@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 800,000.00
+Transaction Date: 27-Dec-2026 13:00 WAT
+Narration: Transfer from Trade customer
+Reference: TXN037
+Available Balance: NGN 1,505,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 13:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb064@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦4,590,000.00
+Value Date: 29/12/2026 01:35 PM WAT
+Description: Vendor settlement
+Txn ID: HB064
+Bal: ₦13,350,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 13:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb051@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦2,860,000.00
+Value Date: 28/12/2026 01:35 PM WAT
+Description: Vendor settlement
+Txn ID: HB051
+Bal: ₦13,390,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 11:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb073@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦2,400,000.00
+Value Date: 30/12/2026 11:35 AM WAT
+Description: Wholesale supplier
+Txn ID: HB073
+Bal: ₦13,450,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Fri, 25 Dec 2026 12:17:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb018@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦480,000.00
+Value Date: 25/12/2026 12:15 PM WAT
+Description: Maintenance
+Txn ID: HB018
+Bal: ₦19,730,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sat, 26 Dec 2026 12:07:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn024@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 400,000.00
+Transaction Date: 26-Dec-2026 12:05 WAT
+Narration: Transfer to Diesel purchase
+Reference: TXN024
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 09:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb056@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦2,800,000.00
+Value Date: 29/12/2026 09:35 AM WAT
+Description: Inventory supplier
+Txn ID: HB056
+Bal: ₦13,120,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 20:00:00 +0100
+Subject: Monthly service update
+Message-ID: <service-update@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear Customer,
+Our service update is now available. Your account has not been debited or cre=
+dited.
+Thank you.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 08:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb081@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦1,800,000.00
+Value Date: 31/12/2026 08:05 AM WAT
+Description: Riverfront Distributors
+Txn ID: HB081
+Bal: ₦16,760,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 12:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb049@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦3,080,000.00
+Value Date: 28/12/2026 12:35 PM WAT
+Description: Delivery contractor
+Txn ID: HB049
+Bal: ₦13,350,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 09:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb030@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><div>Transaction notification<br>
+<br>
+A/c No: XXXX5678<br>
+Withdrawal posted: ₦5,750,000.00<br>
+Value Date: 27/12/2026 09:35 AM WAT<br>
+Description: Inventory supplier<br>
+Txn ID: HB030<br>
+Bal: ₦13,110,000.00<br>
+<br>
+Bank B electronic banking service.<br>
+Please do not respond to this email.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 09:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn030@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 2,150,000.00
+Transaction Date: 27-Dec-2026 09:30 WAT
+Narration: Transfer to Haulage Partners
+Reference: TXN030
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 08:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn053@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body><div>Dear Customer,<br>
+<br>
+A credit transaction has been processed on your account.<br>
+Account: ******1234<br>
+Transaction Type: CREDIT<br>
+Amount: NGN 1,700,000.00<br>
+Transaction Date: 29-Dec-2026 08:00 WAT<br>
+Narration: Transfer from ABC Trading<br>
+Reference: TXN053<br>
+Available Balance: NGN 2,835,000.00<br>
+<br>
+Thank you for banking with Bank A.<br>
+This is an automated message; do not reply.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 13:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn050@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 700,000.00
+Transaction Date: 28-Dec-2026 13:00 WAT
+Narration: Transfer from Trade customer
+Reference: TXN050
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 08:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb081@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦1,800,000.00
+Value Date: 31/12/2026 08:05 AM WAT
+Description: Riverfront Distributors
+Txn ID: HB081
+Bal: ₦16,760,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 12:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb088@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦6,100,000.00
+Value Date: 31/12/2026 12:35 PM WAT
+Description: Delivery contractor
+Txn ID: HB088
+Bal: ₦15,230,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 11:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb072@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦2,500,000.00
+Value Date: 30/12/2026 11:05 AM WAT
+Description: Trade proceeds
+Txn ID: HB072
+Bal: ₦15,850,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 11:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb033@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦3,300,000.00
+Value Date: 27/12/2026 11:05 AM WAT
+Description: Trade proceeds
+Txn ID: HB033
+Bal: ₦16,430,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 16:07:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb052@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦450,000.00
+Value Date: 28/12/2026 04:05 PM WAT
+Description: Bank and operational fees
+Txn ID: HB052
+Bal: ₦12,940,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 08:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb041@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦5,000,000.00
+Value Date: 28/12/2026 08:35 AM WAT
+Description: Logistics Services Ltd
+Txn ID: HB041
+Bal: ₦12,780,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Fri, 25 Dec 2026 17:00:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <incomplete@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+Account: ******1234
+Transaction Type: DEBIT
+Amount: unavailable
+Transaction Date: 25-Dec-2026 16:59 WAT
+Reference: TXNINCOMPLETE
+Narration: Transfer to Supplier
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 08:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb040@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦5,000,000.00
+Value Date: 28/12/2026 08:05 AM WAT
+Description: Global Trading Ltd
+Txn ID: HB040
+Bal: ₦17,780,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Fri, 25 Dec 2026 09:17:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb016@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦2,300,000.00
+Value Date: 25/12/2026 09:15 AM WAT
+Description: Inventory restock
+Txn ID: HB016
+Bal: ₦19,260,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 08:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn054@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 1,690,000.00
+Transaction Date: 29-Dec-2026 08:30 WAT
+Narration: Transfer to XYZ Suppliers
+Reference: TXN054
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 09:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn069@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 1,060,000.00
+Transaction Date: 30-Dec-2026 09:30 WAT
+Narration: Transfer to Haulage Partners
+Reference: TXN069
+Available Balance: NGN 1,195,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 24 Dec 2026 10:07:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn011@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 450,000.00
+Transaction Date: 24-Dec-2026 10:05 WAT
+Narration: Transfer to Transport
+Reference: TXN011
+Available Balance: NGN 4,870,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 09:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb069@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦2,690,000.00
+Value Date: 30/12/2026 09:35 AM WAT
+Description: Inventory supplier
+Txn ID: HB069
+Bal: ₦12,950,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 08:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn081@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 900,000.00
+Transaction Date: 31-Dec-2026 08:00 WAT
+Narration: Transfer from Eastern Produce Buyers
+Reference: TXN081
+Available Balance: NGN 3,505,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Notifications <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 17:00:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <incomplete-b@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Transaction notification
+A/c No: XXXX5678
+Withdrawal posted: amount unreadable
+Value Date: 30/12/2026 04:55 PM WAT
+Description: Vendor payment
+Txn ID: HBINCOMPLETE
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 11:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn033@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 1,500,000.00
+Transaction Date: 27-Dec-2026 11:00 WAT
+Narration: Transfer from Local sales
+Reference: TXN033
+Available Balance: NGN 2,125,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sat, 26 Dec 2026 13:17:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb025@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦1,650,000.00
+Value Date: 26/12/2026 01:15 PM WAT
+Description: Supplier payment
+Txn ID: HB025
+Bal: ₦13,330,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 12:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb036@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦2,090,000.00
+Value Date: 27/12/2026 12:35 PM WAT
+Description: Delivery contractor
+Txn ID: HB036
+Bal: ₦13,150,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 11:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb086@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦1,780,000.00
+Value Date: 31/12/2026 11:35 AM WAT
+Description: Wholesale supplier
+Txn ID: HB086
+Bal: ₦15,230,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 09:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn043@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 1,100,000.00
+Transaction Date: 28-Dec-2026 09:30 WAT
+Narration: Transfer to Haulage Partners
+Reference: TXN043
+Available Balance: NGN 655,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 23 Dec 2026 11:17:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb006@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦1,250,000.00
+Value Date: 23/12/2026 11:15 AM WAT
+Description: Sales receipts
+Txn ID: HB006
+Bal: ₦21,030,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 16:07:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb078@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦450,000.00
+Value Date: 30/12/2026 04:05 PM WAT
+Description: Bank and operational fees
+Txn ID: HB078
+Bal: ₦13,160,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 13:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb076@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦5,500,000.00
+Value Date: 30/12/2026 01:05 PM WAT
+Description: Sales receipts
+Txn ID: HB076
+Bal: ₦19,030,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 13:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn051@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 680,000.00
+Transaction Date: 28-Dec-2026 13:30 WAT
+Narration: Transfer to Trade supplier
+Reference: TXN051
+Available Balance: NGN 1,335,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 23 Dec 2026 11:07:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn006@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 2,100,000.00
+Transaction Date: 23-Dec-2026 11:05 WAT
+Narration: Transfer from Northern Grain Merchants
+Reference: TXN006
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 10:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb058@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦2,500,000.00
+Value Date: 29/12/2026 10:35 AM WAT
+Description: Depot services
+Txn ID: HB058
+Bal: ₦13,220,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 12:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn061@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 3,400,000.00
+Transaction Date: 29-Dec-2026 12:00 WAT
+Narration: Transfer from Export settlement
+Reference: TXN061
+Available Balance: NGN 4,625,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 08:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb027@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦1,300,000.00
+Value Date: 27/12/2026 08:05 AM WAT
+Description: Global Trading Ltd
+Txn ID: HB027
+Bal: ₦14,280,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 24 Dec 2026 14:17:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb013@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦620,000.00
+Value Date: 24/12/2026 02:15 PM WAT
+Description: Vendor charges
+Txn ID: HB013
+Bal: ₦15,560,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Monitoring Officer <monitoring@bas-finance.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 19:00:00 +0100
+Subject: Fwd: Bank A Credit Alert - Acct *1234
+Message-ID: <forward-txn072@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Forwarded for visibility.
+
+---------- Forwarded message ----------
+From: Bank A Alerts <alerts@bank-a.example>
+Date: Wed, 30 Dec 2026 11:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 500,000.00
+Transaction Date: 30-Dec-2026 11:00 WAT
+Narration: Transfer from Local sales
+Reference: TXN072
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 08:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn028@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 2,020,000.00
+Transaction Date: 27-Dec-2026 08:30 WAT
+Narration: Transfer to XYZ Suppliers
+Reference: TXN028
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 08:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn027@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 2,100,000.00
+Transaction Date: 27-Dec-2026 08:00 WAT
+Narration: Transfer from ABC Trading
+Reference: TXN027
+Available Balance: NGN 2,495,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 12:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb035@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦2,100,000.00
+Value Date: 27/12/2026 12:05 PM WAT
+Description: Wholesale buyer
+Txn ID: HB035
+Bal: ₦15,240,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 24 Dec 2026 08:07:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn009@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 6,800,000.00
+Transaction Date: 24-Dec-2026 08:05 WAT
+Narration: Transfer from Export proceeds
+Reference: TXN009
+Available Balance: NGN 11,520,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 13:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn063@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 800,000.00
+Transaction Date: 29-Dec-2026 13:00 WAT
+Narration: Transfer from Trade customer
+Reference: TXN063
+Available Balance: NGN 2,025,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 08:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn082@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 400,000.00
+Transaction Date: 31-Dec-2026 08:30 WAT
+Narration: Transfer to Haulage Partners
+Reference: TXN082
+Available Balance: NGN 2,705,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 12:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn048@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 600,000.00
+Transaction Date: 28-Dec-2026 12:00 WAT
+Narration: Transfer from Export settlement
+Reference: TXN048
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 11:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn059@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 1,200,000.00
+Transaction Date: 29-Dec-2026 11:00 WAT
+Narration: Transfer from Local sales
+Reference: TXN059
+Available Balance: NGN 2,415,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 11:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn086@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 1,980,000.00
+Transaction Date: 31-Dec-2026 11:30 WAT
+Narration: Transfer to Packaging
+Reference: TXN086
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 23 Dec 2026 15:07:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn008@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body><div>Dear Customer,<br>
+<br>
+A debit transaction has been processed on your account.<br>
+Account: ******1234<br>
+Transaction Type: DEBIT<br>
+Amount: NGN 150,000.00<br>
+Transaction Date: 23-Dec-2026 15:05 WAT<br>
+Narration: Transfer to Diesel purchase<br>
+Reference: TXN008<br>
+<br>
+Thank you for banking with Bank A.<br>
+This is an automated message; do not reply.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 13:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn038@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 750,000.00
+Transaction Date: 27-Dec-2026 13:30 WAT
+Narration: Transfer to Trade supplier
+Reference: TXN038
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 10:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn032@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 400,000.00
+Transaction Date: 27-Dec-2026 10:30 WAT
+Narration: Transfer to Warehouse charges
+Reference: TXN032
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 08:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb028@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦1,220,000.00
+Value Date: 27/12/2026 08:35 AM WAT
+Description: Logistics Services Ltd
+Txn ID: HB028
+Bal: ₦13,060,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 13:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb090@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦6,200,000.00
+Value Date: 31/12/2026 01:35 PM WAT
+Description: Vendor settlement
+Txn ID: HB090
+Bal: ₦15,330,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 13:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn090@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 1,850,000.00
+Transaction Date: 31-Dec-2026 13:30 WAT
+Narration: Transfer to Trade supplier
+Reference: TXN090
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 13:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn076@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 1,100,000.00
+Transaction Date: 30-Dec-2026 13:00 WAT
+Narration: Transfer from Trade customer
+Reference: TXN076
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 09:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb055@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦2,900,000.00
+Value Date: 29/12/2026 09:05 AM WAT
+Description: Riverfront Distributors
+Txn ID: HB055
+Bal: ₦15,920,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 11:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb046@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦5,000,000.00
+Value Date: 28/12/2026 11:05 AM WAT
+Description: Trade proceeds
+Txn ID: HB046
+Bal: ₦18,230,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 08:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb079@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><div>Transaction notification<br>
+<br>
+A/c No: XXXX5678<br>
+Deposit received: ₦1,800,000.00<br>
+Value Date: 31/12/2026 08:05 AM WAT<br>
+Description: Global Trading Ltd<br>
+Txn ID: HB079<br>
+<br>
+Bank B electronic banking service.<br>
+Please do not respond to this email.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 09:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb043@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦2,350,000.00
+Value Date: 28/12/2026 09:35 AM WAT
+Description: Inventory supplier
+Txn ID: HB043
+Bal: ₦12,830,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 11:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn047@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 2,380,000.00
+Transaction Date: 28-Dec-2026 11:30 WAT
+Narration: Transfer to Packaging
+Reference: TXN047
+Available Balance: NGN 1,275,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sat, 26 Dec 2026 09:07:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn022@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 950,000.00
+Transaction Date: 26-Dec-2026 09:05 WAT
+Narration: Transfer to Loading services
+Reference: TXN022
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 18:00:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <resend-hb057@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦2,600,000.00
+Value Date: 29/12/2026 10:05 AM WAT
+Description: Retail settlement
+Txn ID: HB057
+Bal: ₦15,720,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 10:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb032@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦5,780,000.00
+Value Date: 27/12/2026 10:35 AM WAT
+Description: Depot services
+Txn ID: HB032
+Bal: ₦13,130,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 11:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn073@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 400,000.00
+Transaction Date: 30-Dec-2026 11:30 WAT
+Narration: Transfer to Packaging
+Reference: TXN073
+Available Balance: NGN 1,895,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 12:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb061@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦3,300,000.00
+Value Date: 29/12/2026 12:05 PM WAT
+Description: Wholesale buyer
+Txn ID: HB061
+Bal: ₦16,600,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 12:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn049@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 560,000.00
+Transaction Date: 28-Dec-2026 12:30 WAT
+Narration: Transfer to Fuel supplier
+Reference: TXN049
+Available Balance: NGN 1,315,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Fri, 25 Dec 2026 09:07:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn016@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 1,600,000.00
+Transaction Date: 25-Dec-2026 09:05 WAT
+Narration: Transfer to Haulage contract
+Reference: TXN016
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 11:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb060@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦5,220,000.00
+Value Date: 29/12/2026 11:35 AM WAT
+Description: Wholesale supplier
+Txn ID: HB060
+Bal: ₦13,300,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 11:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb047@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦4,900,000.00
+Value Date: 28/12/2026 11:35 AM WAT
+Description: Wholesale supplier
+Txn ID: HB047
+Bal: ₦13,330,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 12:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn062@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body><div>Dear Customer,<br>
+<br>
+A debit transaction has been processed on your account.<br>
+Account: ******1234<br>
+Transaction Type: DEBIT<br>
+Amount: NGN 3,400,000.00<br>
+Transaction Date: 29-Dec-2026 12:30 WAT<br>
+Narration: Transfer to Fuel supplier<br>
+Reference: TXN062<br>
+<br>
+Thank you for banking with Bank A.<br>
+This is an automated message; do not reply.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 24 Dec 2026 17:00:00 +0100
+Subject: Bank A Debit Alert - Acct *9999
+Message-ID: <unknown@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+Account: ******9999
+Transaction Type: DEBIT
+Amount: NGN 450,000.00
+Transaction Date: 24-Dec-2026 16:59 WAT
+Reference: TXNUNKNOWN
+Narration: Transfer to Unmapped Vendor
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 08:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn066@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 2,400,000.00
+Transaction Date: 30-Dec-2026 08:00 WAT
+Narration: Transfer from ABC Trading
+Reference: TXN066
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 12:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn087@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 1,700,000.00
+Transaction Date: 31-Dec-2026 12:00 WAT
+Narration: Transfer from Export settlement
+Reference: TXN087
+Available Balance: NGN 4,465,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Fri, 25 Dec 2026 08:07:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn015@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 2,100,000.00
+Transaction Date: 25-Dec-2026 08:05 WAT
+Narration: Transfer to Warehouse settlement
+Reference: TXN015
+Available Balance: NGN 2,320,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 10:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb044@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦12,500,000.00
+Value Date: 28/12/2026 10:05 AM WAT
+Description: Retail settlement
+Txn ID: HB044
+Bal: ₦25,330,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 10:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn071@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body><div>Dear Customer,<br>
+<br>
+A debit transaction has been processed on your account.<br>
+Account: ******1234<br>
+Transaction Type: DEBIT<br>
+Amount: NGN 6,300,000.00<br>
+Transaction Date: 30-Dec-2026 10:30 WAT<br>
+Narration: Transfer to Warehouse charges<br>
+Reference: TXN071<br>
+Available Balance: NGN 1,795,000.00<br>
+<br>
+Thank you for banking with Bank A.<br>
+This is an automated message; do not reply.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 09:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn068@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 1,100,000.00
+Transaction Date: 30-Dec-2026 09:00 WAT
+Narration: Transfer from Eastern Produce Buyers
+Reference: TXN068
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 13:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn064@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 720,000.00
+Transaction Date: 29-Dec-2026 13:30 WAT
+Narration: Transfer to Trade supplier
+Reference: TXN064
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 10:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb045@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦12,100,000.00
+Value Date: 28/12/2026 10:35 AM WAT
+Description: Depot services
+Txn ID: HB045
+Bal: ₦13,230,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 23 Dec 2026 15:17:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb008@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦3,200,000.00
+Value Date: 23/12/2026 03:15 PM WAT
+Description: Global Trading Ltd
+Txn ID: HB008
+Bal: ₦23,380,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Fri, 25 Dec 2026 10:17:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb017@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦950,000.00
+Value Date: 25/12/2026 10:15 AM WAT
+Description: Sales receipts
+Txn ID: HB017
+Bal: ₦20,210,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sat, 26 Dec 2026 15:17:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb026@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦350,000.00
+Value Date: 26/12/2026 03:15 PM WAT
+Description: Utility payment
+Txn ID: HB026
+Bal: ₦12,980,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 09:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb068@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦2,700,000.00
+Value Date: 30/12/2026 09:05 AM WAT
+Description: Riverfront Distributors
+Txn ID: HB068
+Bal: ₦15,640,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 08:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn079@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 900,000.00
+Transaction Date: 31-Dec-2026 08:00 WAT
+Narration: Transfer from ABC Trading
+Reference: TXN079
+Available Balance: NGN 2,605,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 08:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn080@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 400,000.00
+Transaction Date: 31-Dec-2026 08:30 WAT
+Narration: Transfer to XYZ Suppliers
+Reference: TXN080
+Available Balance: NGN 3,105,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 16:07:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb039@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><div>Transaction notification<br>
+<br>
+A/c No: XXXX5678<br>
+Withdrawal posted: ₦450,000.00<br>
+Value Date: 27/12/2026 04:05 PM WAT<br>
+Description: Bank and operational fees<br>
+Txn ID: HB039<br>
+Bal: ₦12,780,000.00<br>
+<br>
+Bank B electronic banking service.<br>
+Please do not respond to this email.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 09:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb029@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦5,800,000.00
+Value Date: 27/12/2026 09:05 AM WAT
+Description: Riverfront Distributors
+Txn ID: HB029
+Bal: ₦18,860,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 24 Dec 2026 08:17:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb009@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦12,000,000.00
+Value Date: 24/12/2026 08:15 AM WAT
+Description: Bulk stock purchase
+Txn ID: HB009
+Bal: ₦11,380,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 22 Dec 2026 09:02:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn002@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 8,500,000.00
+Transaction Date: 22-Dec-2026 09:00 WAT
+Narration: Transfer to XYZ Suppliers
+Reference: TXN002
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 08:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb066@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><div>Transaction notification<br>
+<br>
+A/c No: XXXX5678<br>
+Deposit received: ₦3,300,000.00<br>
+Value Date: 30/12/2026 08:05 AM WAT<br>
+Description: Global Trading Ltd<br>
+Txn ID: HB066<br>
+Bal: ₦16,200,000.00<br>
+<br>
+Bank B electronic banking service.<br>
+Please do not respond to this email.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 16:02:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn052@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 200,000.00
+Transaction Date: 28-Dec-2026 16:00 WAT
+Narration: Transfer to Bank and operational fees
+Reference: TXN052
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 23 Dec 2026 08:17:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb003@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><div>Transaction notification<br>
+<br>
+A/c No: XXXX5678<br>
+Deposit received: ₦4,500,000.00<br>
+Value Date: 23/12/2026 08:15 AM WAT<br>
+Description: Riverfront Distributors<br>
+Txn ID: HB003<br>
+Bal: ₦21,500,000.00<br>
+<br>
+Bank B electronic banking service.<br>
+Please do not respond to this email.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Fri, 25 Dec 2026 12:07:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn018@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 125,000.00
+Transaction Date: 25-Dec-2026 12:05 WAT
+Narration: Transfer to Utilities
+Reference: TXN018
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 10:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb084@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><div>Transaction notification<br>
+<br>
+A/c No: XXXX5678<br>
+Withdrawal posted: ₦2,450,000.00<br>
+Value Date: 31/12/2026 10:35 AM WAT<br>
+Description: Depot services<br>
+Txn ID: HB084<br>
+Bal: ₦15,210,000.00<br>
+<br>
+Bank B electronic banking service.<br>
+Please do not respond to this email.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 18:00:00 +0100
+Subject: Bank A Debit Attempt - unsuccessful - Acct *1234
+Message-ID: <failed-a@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Dear Customer,
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 7,500,000.00
+Transaction Date: 30-Dec-2026 17:59 WAT
+Narration: Transfer to Supplier
+Reference: TXNFAILED
+Status: FAILED — insufficient funds. No funds were debited.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 23 Dec 2026 08:07:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn003@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 3,800,000.00
+Transaction Date: 23-Dec-2026 08:05 WAT
+Narration: Transfer from Eastern Produce Buyers
+Reference: TXN003
+Available Balance: NGN 5,300,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 11:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb085@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦1,800,000.00
+Value Date: 31/12/2026 11:05 AM WAT
+Description: Trade proceeds
+Txn ID: HB085
+Bal: ₦17,010,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 10:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn031@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 500,000.00
+Transaction Date: 27-Dec-2026 10:00 WAT
+Narration: Transfer from Northern Grain Merchants
+Reference: TXN031
+Available Balance: NGN 1,025,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sat, 26 Dec 2026 08:07:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn021@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 1,250,000.00
+Transaction Date: 26-Dec-2026 08:05 WAT
+Narration: Transfer from Northern Grain Merchants
+Reference: TXN021
+Available Balance: NGN 3,895,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 10:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn070@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 6,900,000.00
+Transaction Date: 30-Dec-2026 10:00 WAT
+Narration: Transfer from Northern Grain Merchants
+Reference: TXN070
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 10:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb083@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦2,500,000.00
+Value Date: 31/12/2026 10:05 AM WAT
+Description: Retail settlement
+Txn ID: HB083
+Bal: ₦17,660,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 12:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn074@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 1,800,000.00
+Transaction Date: 30-Dec-2026 12:00 WAT
+Narration: Transfer from Export settlement
+Reference: TXN074
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 09:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn056@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 450,000.00
+Transaction Date: 29-Dec-2026 09:30 WAT
+Narration: Transfer to Haulage Partners
+Reference: TXN056
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 22 Dec 2026 11:02:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb002@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦1,000,000.00
+Value Date: 22/12/2026 11:00 AM WAT
+Description: Logistics Services Ltd
+Txn ID: HB002
+Bal: ₦17,000,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 24 Dec 2026 12:07:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn012@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 300,000.00
+Transaction Date: 24-Dec-2026 12:05 WAT
+Narration: Transfer to Inspection fees
+Reference: TXN012
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 24 Dec 2026 09:07:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn010@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 6,200,000.00
+Transaction Date: 24-Dec-2026 09:05 WAT
+Narration: Transfer to Bulk sesame purchase
+Reference: TXN010
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 21 Dec 2026 10:02:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb001@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦3,000,000.00
+Value Date: 21/12/2026 10:00 AM WAT
+Description: Global Trading Ltd
+Txn ID: HB001
+Bal: ₦18,000,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 13:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb037@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦5,400,000.00
+Value Date: 27/12/2026 01:05 PM WAT
+Description: Sales receipts
+Txn ID: HB037
+Bal: ₦18,550,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 10:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn057@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 2,400,000.00
+Transaction Date: 29-Dec-2026 10:00 WAT
+Narration: Transfer from Northern Grain Merchants
+Reference: TXN057
+Available Balance: NGN 3,595,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 23 Dec 2026 09:07:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn004@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 750,000.00
+Transaction Date: 23-Dec-2026 09:05 WAT
+Narration: Transfer to Warehouse rent
+Reference: TXN004
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 09:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn055@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 500,000.00
+Transaction Date: 29-Dec-2026 09:00 WAT
+Narration: Transfer from Eastern Produce Buyers
+Reference: TXN055
+Available Balance: NGN 1,645,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 12:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb048@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><div>Transaction notification<br>
+<br>
+A/c No: XXXX5678<br>
+Deposit received: ₦3,100,000.00<br>
+Value Date: 28/12/2026 12:05 PM WAT<br>
+Description: Wholesale buyer<br>
+Txn ID: HB048<br>
+Bal: ₦16,430,000.00<br>
+<br>
+Bank B electronic banking service.<br>
+Please do not respond to this email.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 12:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb087@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦6,100,000.00
+Value Date: 31/12/2026 12:05 PM WAT
+Description: Wholesale buyer
+Txn ID: HB087
+Bal: ₦21,330,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 12:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn036@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 1,800,000.00
+Transaction Date: 27-Dec-2026 12:30 WAT
+Narration: Transfer to Fuel supplier
+Reference: TXN036
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Fri, 25 Dec 2026 15:07:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn020@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 800,000.00
+Transaction Date: 25-Dec-2026 15:05 WAT
+Narration: Transfer to Packaging
+Reference: TXN020
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Fri, 25 Dec 2026 13:17:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb019@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦1,250,000.00
+Value Date: 25/12/2026 01:15 PM WAT
+Description: Delivery contract
+Txn ID: HB019
+Bal: ₦18,480,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 24 Dec 2026 16:17:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb014@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦1,600,000.00
+Value Date: 24/12/2026 04:15 PM WAT
+Description: Supplier payment
+Txn ID: HB014
+Bal: ₦13,960,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sat, 26 Dec 2026 10:17:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb023@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦800,000.00
+Value Date: 26/12/2026 10:15 AM WAT
+Description: Logistics Services Ltd
+Txn ID: HB023
+Bal: ₦12,780,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 13:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb063@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦4,600,000.00
+Value Date: 29/12/2026 01:05 PM WAT
+Description: Sales receipts
+Txn ID: HB063
+Bal: ₦17,940,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 24 Dec 2026 16:07:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn014@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 1,100,000.00
+Transaction Date: 24-Dec-2026 16:05 WAT
+Narration: Transfer to Supplier payment
+Reference: TXN014
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 18:00:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <resend-txn039@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 200,000.00
+Transaction Date: 27-Dec-2026 16:00 WAT
+Narration: Transfer to Bank and operational fees
+Reference: TXN039
+Available Balance: NGN 555,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 12:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn075@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 1,800,000.00
+Transaction Date: 30-Dec-2026 12:30 WAT
+Narration: Transfer to Fuel supplier
+Reference: TXN075
+Available Balance: NGN 1,895,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 11:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb059@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦5,300,000.00
+Value Date: 29/12/2026 11:05 AM WAT
+Description: Trade proceeds
+Txn ID: HB059
+Bal: ₦18,520,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 10:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn083@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 1,300,000.00
+Transaction Date: 31-Dec-2026 10:00 WAT
+Narration: Transfer from Northern Grain Merchants
+Reference: TXN083
+Available Balance: NGN 4,005,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 10:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn044@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body><div>Dear Customer,<br>
+<br>
+A credit transaction has been processed on your account.<br>
+Account: ******1234<br>
+Transaction Type: CREDIT<br>
+Amount: NGN 6,900,000.00<br>
+Transaction Date: 28-Dec-2026 10:00 WAT<br>
+Narration: Transfer from Northern Grain Merchants<br>
+Reference: TXN044<br>
+<br>
+Thank you for banking with Bank A.<br>
+This is an automated message; do not reply.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 23 Dec 2026 13:17:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb007@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦850,000.00
+Value Date: 23/12/2026 01:15 PM WAT
+Description: Freight services
+Txn ID: HB007
+Bal: ₦20,180,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 08:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn067@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 2,350,000.00
+Transaction Date: 30-Dec-2026 08:30 WAT
+Narration: Transfer to XYZ Suppliers
+Reference: TXN067
+Available Balance: NGN 1,155,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 08:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn041@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 1,000,000.00
+Transaction Date: 28-Dec-2026 08:30 WAT
+Narration: Transfer to XYZ Suppliers
+Reference: TXN041
+Available Balance: NGN 655,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sat, 26 Dec 2026 15:07:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn026@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body><div>Dear Customer,<br>
+<br>
+A debit transaction has been processed on your account.<br>
+Account: ******1234<br>
+Transaction Type: DEBIT<br>
+Amount: NGN 1,800,000.00<br>
+Transaction Date: 26-Dec-2026 15:05 WAT<br>
+Narration: Transfer to XYZ Suppliers<br>
+Reference: TXN026<br>
+<br>
+Thank you for banking with Bank A.<br>
+This is an automated message; do not reply.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 10:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb071@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦12,100,000.00
+Value Date: 30/12/2026 10:35 AM WAT
+Description: Depot services
+Txn ID: HB071
+Bal: ₦13,350,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 23 Dec 2026 09:17:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb004@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦1,500,000.00
+Value Date: 23/12/2026 09:15 AM WAT
+Description: Inventory purchase
+Txn ID: HB004
+Bal: ₦20,000,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 24 Dec 2026 09:17:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb010@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦5,400,000.00
+Value Date: 24/12/2026 09:15 AM WAT
+Description: Distributor settlement
+Txn ID: HB010
+Bal: ₦16,780,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 10:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb070@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦12,500,000.00
+Value Date: 30/12/2026 10:05 AM WAT
+Description: Retail settlement
+Txn ID: HB070
+Bal: ₦25,450,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 16:07:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb065@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦450,000.00
+Value Date: 29/12/2026 04:05 PM WAT
+Description: Bank and operational fees
+Txn ID: HB065
+Bal: ₦12,900,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 09:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn029@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 2,200,000.00
+Transaction Date: 27-Dec-2026 09:00 WAT
+Narration: Transfer from Eastern Produce Buyers
+Reference: TXN029
+Available Balance: NGN 2,675,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 11:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn034@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 1,420,000.00
+Transaction Date: 27-Dec-2026 11:30 WAT
+Narration: Transfer to Packaging
+Reference: TXN034
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 13:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn077@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 1,090,000.00
+Transaction Date: 30-Dec-2026 13:30 WAT
+Narration: Transfer to Trade supplier
+Reference: TXN077
+Available Balance: NGN 1,905,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 16:02:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn065@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 200,000.00
+Transaction Date: 29-Dec-2026 16:00 WAT
+Narration: Transfer to Bank and operational fees
+Reference: TXN065
+Available Balance: NGN 1,105,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 24 Dec 2026 10:17:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb011@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦1,400,000.00
+Value Date: 24/12/2026 10:15 AM WAT
+Description: Depot services
+Txn ID: HB011
+Bal: ₦15,380,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 09:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn042@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 1,100,000.00
+Transaction Date: 28-Dec-2026 09:00 WAT
+Narration: Transfer from Eastern Produce Buyers
+Reference: TXN042
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sat, 26 Dec 2026 09:17:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb022@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦4,300,000.00
+Value Date: 26/12/2026 09:15 AM WAT
+Description: Global Trading Ltd
+Txn ID: HB022
+Bal: ₦13,580,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 11:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb034@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦3,290,000.00
+Value Date: 27/12/2026 11:35 AM WAT
+Description: Wholesale supplier
+Txn ID: HB034
+Bal: ₦13,140,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 24 Dec 2026 12:17:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb012@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><div>Transaction notification<br>
+<br>
+A/c No: XXXX5678<br>
+Deposit received: ₦800,000.00<br>
+Value Date: 24/12/2026 12:15 PM WAT<br>
+Description: Retail settlement<br>
+Txn ID: HB012<br>
+Bal: ₦16,180,000.00<br>
+<br>
+Bank B electronic banking service.<br>
+Please do not respond to this email.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 10:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn084@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 1,260,000.00
+Transaction Date: 31-Dec-2026 10:30 WAT
+Narration: Transfer to Warehouse charges
+Reference: TXN084
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 13:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb077@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦5,420,000.00
+Value Date: 30/12/2026 01:35 PM WAT
+Description: Vendor settlement
+Txn ID: HB077
+Bal: ₦13,610,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 16:02:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn039@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 200,000.00
+Transaction Date: 27-Dec-2026 16:00 WAT
+Narration: Transfer to Bank and operational fees
+Reference: TXN039
+Available Balance: NGN 555,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 18:00:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <resend-txn083@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 1,300,000.00
+Transaction Date: 31-Dec-2026 10:00 WAT
+Narration: Transfer from Northern Grain Merchants
+Reference: TXN083
+Available Balance: NGN 4,005,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 12:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn088@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 1,660,000.00
+Transaction Date: 31-Dec-2026 12:30 WAT
+Narration: Transfer to Fuel supplier
+Reference: TXN088
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 08:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb067@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦3,260,000.00
+Value Date: 30/12/2026 08:35 AM WAT
+Description: Logistics Services Ltd
+Txn ID: HB067
+Bal: ₦12,940,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 12:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn035@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body><div>Dear Customer,<br>
+<br>
+A credit transaction has been processed on your account.<br>
+Account: ******1234<br>
+Transaction Type: CREDIT<br>
+Amount: NGN 1,800,000.00<br>
+Transaction Date: 27-Dec-2026 12:00 WAT<br>
+Narration: Transfer from Export settlement<br>
+Reference: TXN035<br>
+Available Balance: NGN 2,505,000.00<br>
+<br>
+Thank you for banking with Bank A.<br>
+This is an automated message; do not reply.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Fri, 25 Dec 2026 08:17:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb015@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦7,600,000.00
+Value Date: 25/12/2026 08:15 AM WAT
+Description: Trade proceeds
+Txn ID: HB015
+Bal: ₦21,560,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 23 Dec 2026 10:07:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn005@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 480,000.00
+Transaction Date: 23-Dec-2026 10:05 WAT
+Narration: Transfer to Haulage Partners
+Reference: TXN005
+Available Balance: NGN 4,070,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Notifications <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 17:00:00 +0100
+Subject: Transaction Alert | CR | **7777
+Message-ID: <unknown-b@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+A/c No: XXXX7777
+Deposit received: ₦9,100,000.00
+Value Date: 29/12/2026 04:55 PM WAT
+Description: Customer payment
+Txn ID: HBUNMAPPED
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 11:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn085@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 2,000,000.00
+Transaction Date: 31-Dec-2026 11:00 WAT
+Narration: Transfer from Local sales
+Reference: TXN085
+Available Balance: NGN 4,745,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 10:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn031@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 500,000.00
+Transaction Date: 27-Dec-2026 10:00 WAT
+Narration: Transfer from Northern Grain Merchants
+Reference: TXN031
+Available Balance: NGN 1,025,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 23 Dec 2026 13:07:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn007@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 1,300,000.00
+Transaction Date: 23-Dec-2026 13:05 WAT
+Narration: Transfer to Seed supplier
+Reference: TXN007
+Available Balance: NGN 4,870,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Fri, 25 Dec 2026 10:07:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn017@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body><div>Dear Customer,<br>
+<br>
+A credit transaction has been processed on your account.<br>
+Account: ******1234<br>
+Transaction Type: CREDIT<br>
+Amount: NGN 450,000.00<br>
+Transaction Date: 25-Dec-2026 10:05 WAT<br>
+Narration: Transfer from Local sales<br>
+Reference: TXN017<br>
+Available Balance: NGN 1,170,000.00<br>
+<br>
+Thank you for banking with Bank A.<br>
+This is an automated message; do not reply.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 16:02:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn078@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 200,000.00
+Transaction Date: 30-Dec-2026 16:00 WAT
+Narration: Transfer to Bank and operational fees
+Reference: TXN078
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 24 Dec 2026 14:07:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn013@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 950,000.00
+Transaction Date: 24-Dec-2026 14:05 WAT
+Narration: Transfer from Trade settlement
+Reference: TXN013
+Available Balance: NGN 5,520,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 13:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb038@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦5,320,000.00
+Value Date: 27/12/2026 01:35 PM WAT
+Description: Vendor settlement
+Txn ID: HB038
+Bal: ₦13,230,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sat, 26 Dec 2026 08:17:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb021@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><div>Transaction notification<br>
+<br>
+A/c No: XXXX5678<br>
+Withdrawal posted: ₦11,000,000.00<br>
+Value Date: 26/12/2026 08:15 AM WAT<br>
+Description: Wholesale purchasing<br>
+Txn ID: HB021<br>
+Bal: ₦9,280,000.00<br>
+<br>
+Bank B electronic banking service.<br>
+Please do not respond to this email.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sat, 26 Dec 2026 10:07:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn023@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 700,000.00
+Transaction Date: 26-Dec-2026 10:05 WAT
+Narration: Transfer to Supplier deposit
+Reference: TXN023
+Available Balance: NGN 2,245,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 22 Dec 2026 09:02:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn002@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 8,500,000.00
+Transaction Date: 22-Dec-2026 09:00 WAT
+Narration: Transfer to XYZ Suppliers
+Reference: TXN002
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 09:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb042@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦2,400,000.00
+Value Date: 28/12/2026 09:05 AM WAT
+Description: Riverfront Distributors
+Txn ID: HB042
+Bal: ₦15,180,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 08:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb080@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦800,000.00
+Value Date: 31/12/2026 08:35 AM WAT
+Description: Logistics Services Ltd
+Txn ID: HB080
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 13:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb089@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦6,300,000.00
+Value Date: 31/12/2026 01:05 PM WAT
+Description: Sales receipts
+Txn ID: HB089
+Bal: ₦21,530,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 13:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb050@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦2,900,000.00
+Value Date: 28/12/2026 01:05 PM WAT
+Description: Sales receipts
+Txn ID: HB050
+Bal: ₦16,250,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 16:02:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn091@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 200,000.00
+Transaction Date: 31-Dec-2026 16:00 WAT
+Narration: Transfer to Bank and operational fees
+Reference: TXN091
+Available Balance: NGN 2,655,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 23 Dec 2026 10:17:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb005@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦220,000.00
+Value Date: 23/12/2026 10:15 AM WAT
+Description: Bank charges
+Txn ID: HB005
+Bal: ₦19,780,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 10:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb044@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦12,500,000.00
+Value Date: 28/12/2026 10:05 AM WAT
+Description: Retail settlement
+Txn ID: HB044
+Bal: ₦25,330,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 12:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb074@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦4,900,000.00
+Value Date: 30/12/2026 12:05 PM WAT
+Description: Wholesale buyer
+Txn ID: HB074
+Bal: ₦18,350,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 11:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn072@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 500,000.00
+Transaction Date: 30-Dec-2026 11:00 WAT
+Narration: Transfer from Local sales
+Reference: TXN072
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 13:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn089@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body><div>Dear Customer,<br>
+<br>
+A credit transaction has been processed on your account.<br>
+Account: ******1234<br>
+Transaction Type: CREDIT<br>
+Amount: NGN 1,900,000.00<br>
+Transaction Date: 31-Dec-2026 13:00 WAT<br>
+Narration: Transfer from Trade customer<br>
+Reference: TXN089<br>
+Available Balance: NGN 4,705,000.00<br>
+<br>
+Thank you for banking with Bank A.<br>
+This is an automated message; do not reply.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 10:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb057@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><div>Transaction notification<br>
+<br>
+A/c No: XXXX5678<br>
+Deposit received: ₦2,600,000.00<br>
+Value Date: 29/12/2026 10:05 AM WAT<br>
+Description: Retail settlement<br>
+Txn ID: HB057<br>
+Bal: ₦15,720,000.00<br>
+<br>
+Bank B electronic banking service.<br>
+Please do not respond to this email.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 10:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn058@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 2,380,000.00
+Transaction Date: 29-Dec-2026 10:30 WAT
+Narration: Transfer to Warehouse charges
+Reference: TXN058
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sat, 26 Dec 2026 13:07:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn025@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 350,000.00
+Transaction Date: 26-Dec-2026 13:05 WAT
+Narration: Transfer from Local sales
+Reference: TXN025
+Available Balance: NGN 2,195,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 16:07:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb091@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦450,000.00
+Value Date: 31/12/2026 04:05 PM WAT
+Description: Bank and operational fees
+Txn ID: HB091
+Bal: ₦14,880,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 21 Dec 2026 09:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn001@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 2,000,000.00
+Transaction Date: 21-Dec-2026 09:00 WAT
+Narration: Transfer from ABC Trading
+Reference: TXN001
+Available Balance: NGN 10,000,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 08:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn040@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 1,100,000.00
+Transaction Date: 28-Dec-2026 08:00 WAT
+Narration: Transfer from ABC Trading
+Reference: TXN040
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sun, 27 Dec 2026 10:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb031@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦5,800,000.00
+Value Date: 27/12/2026 10:05 AM WAT
+Description: Retail settlement
+Txn ID: HB031
+Bal: ₦18,910,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 11:02:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn046@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 2,400,000.00
+Transaction Date: 28-Dec-2026 11:00 WAT
+Narration: Transfer from Local sales
+Reference: TXN046
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Fri, 25 Dec 2026 13:07:00 +0100
+Subject: Bank A Credit Alert - Acct *1234
+Message-ID: <txn019@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A credit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: CREDIT
+Amount: NGN 2,400,000.00
+Transaction Date: 25-Dec-2026 13:05 WAT
+Narration: Transfer from ABC Trading
+Reference: TXN019
+Available Balance: NGN 3,445,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 11:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn060@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 1,190,000.00
+Transaction Date: 29-Dec-2026 11:30 WAT
+Narration: Transfer to Packaging
+Reference: TXN060
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 30 Dec 2026 12:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb075@synthetic.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><div>Transaction notification<br>
+<br>
+A/c No: XXXX5678<br>
+Withdrawal posted: ₦4,820,000.00<br>
+Value Date: 30/12/2026 12:35 PM WAT<br>
+Description: Delivery contractor<br>
+Txn ID: HB075<br>
+Bal: ₦13,530,000.00<br>
+<br>
+Bank B electronic banking service.<br>
+Please do not respond to this email.</div></body></html>
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 08:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb054@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦4,220,000.00
+Value Date: 29/12/2026 08:35 AM WAT
+Description: Logistics Services Ltd
+Txn ID: HB054
+Bal: ₦13,020,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 08:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb082@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦800,000.00
+Value Date: 31/12/2026 08:35 AM WAT
+Description: Inventory supplier
+Txn ID: HB082
+Bal: ₦15,160,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 12:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+Message-ID: <hb062@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦3,260,000.00
+Value Date: 29/12/2026 12:35 PM WAT
+Description: Delivery contractor
+Txn ID: HB062
+Bal: ₦13,340,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank A Alerts <alerts@bank-a.example>
+To: portfolio-alerts@bas-finance.example
+Date: Mon, 28 Dec 2026 10:32:00 +0100
+Subject: Bank A Debit Alert - Acct *1234
+Message-ID: <txn045@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Customer,
+
+A debit transaction has been processed on your account.
+Account: ******1234
+Transaction Type: DEBIT
+Amount: NGN 6,300,000.00
+Transaction Date: 28-Dec-2026 10:30 WAT
+Narration: Transfer to Warehouse charges
+Reference: TXN045
+Available Balance: NGN 1,255,000.00
+
+Thank you for banking with Bank A.
+This is an automated message; do not reply.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Monitoring Officer <monitoring@bas-finance.example>
+To: portfolio-alerts@bas-finance.example
+Date: Fri, 25 Dec 2026 16:00:00 +0100
+Subject: Fwd: Transaction Alert | CR | **5678
+Message-ID: <forward-hb008@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Please see notification below.
+
+---------- Forwarded message ----------
+From: Bank B Alerts <notifications@bank-b.example>
+Date: Wed, 23 Dec 2026 15:17:00 +0100
+Subject: Transaction Alert | CR | **5678
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦3,200,000.00
+Value Date: 23/12/2026 03:15 PM WAT
+Description: Global Trading Ltd
+Txn ID: HB008
+Bal: ₦23,380,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Monitoring Officer <monitoring@bas-finance.example>
+To: portfolio-alerts@bas-finance.example
+Date: Thu, 31 Dec 2026 19:00:00 +0100
+Subject: Fwd: Transaction Alert | DR | **5678
+Message-ID: <forward-hb067@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Forwarded for visibility.
+
+---------- Forwarded message ----------
+From: Bank B Alerts <notifications@bank-b.example>
+Date: Wed, 30 Dec 2026 08:37:00 +0100
+Subject: Transaction Alert | DR | **5678
+
+Transaction notification
+
+A/c No: XXXX5678
+Withdrawal posted: ₦3,260,000.00
+Value Date: 30/12/2026 08:35 AM WAT
+Description: Logistics Services Ltd
+Txn ID: HB067
+Bal: ₦12,940,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Sat, 26 Dec 2026 12:17:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb024@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦2,200,000.00
+Value Date: 26/12/2026 12:15 PM WAT
+Description: Trade proceeds
+Txn ID: HB024
+Bal: ₦14,980,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Tue, 29 Dec 2026 08:07:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb053@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦4,300,000.00
+Value Date: 29/12/2026 08:05 AM WAT
+Description: Global Trading Ltd
+Txn ID: HB053
+Bal: ₦17,240,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Notifications <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Wed, 23 Dec 2026 17:00:00 +0100
+Subject: Scheduled maintenance notice
+Message-ID: <maintenance@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear Customer,
+Our online banking service will undergo scheduled maintenance. No transaction=
+ is associated with this notice.
+Thank you.
+
+From MAILER-DAEMON Sat Dec 26 10:49:24 2026
+From: Bank B Alerts <notifications@bank-b.example>
+To: portfolio-alerts@bas-finance.example
+Date: Fri, 25 Dec 2026 15:17:00 +0100
+Subject: Transaction Alert | CR | **5678
+Message-ID: <hb020@synthetic.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Transaction notification
+
+A/c No: XXXX5678
+Deposit received: ₦1,800,000.00
+Value Date: 25/12/2026 03:15 PM WAT
+Description: Local sales
+Txn ID: HB020
+Bal: ₦20,280,000.00
+
+Bank B electronic banking service.
+Please do not respond to this email.
+

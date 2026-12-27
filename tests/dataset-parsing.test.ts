@@ -6,8 +6,8 @@ import { parseCsvEmails } from "../src/lib/csvParser.js";
 import { parseMboxEmails } from "../src/lib/mboxParser.js";
 import { computeCanonicalEmailHash } from "../src/utils/hash.js";
 
-const csvPath = resolve(process.cwd(), "../docs/assessment/transaction_alerts_raw.csv");
-const mboxPath = resolve(process.cwd(), "../docs/assessment/transaction_alerts.mbox");
+const csvPath = resolve(process.cwd(), "tests/fixtures/transaction_alerts_raw.csv");
+const mboxPath = resolve(process.cwd(), "tests/fixtures/transaction_alerts.mbox");
 
 describe("200-email synthetic dataset parsing & cross-format deduplication", () => {
   const csvEmails = parseCsvEmails(readFileSync(csvPath, "utf-8"));
