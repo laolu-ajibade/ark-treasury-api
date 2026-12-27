@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { buildApp } from "../src/app.js";
 import { EmailTemplateNames } from "../src/config/constants/email.js";
-import { renderEmailTemplate, sendTemplatedEmail } from "../src/lib/email.js";
+import { isValidEmail, renderEmailTemplate, sendTemplatedEmail } from "../src/lib/email.js";
 import { prisma } from "../src/lib/prisma.js";
 
 describe("email templates & sender", () => {
@@ -44,6 +44,50 @@ describe("email templates & sender", () => {
     expect(alertHtml).toContain("Low liquidity alert");
     expect(alertHtml).toContain("Alpha Commodities (*1234)");
     expect(alertHtml).toContain("TX-REF-99");
+
+    const batchAlertHtml = renderEmailTemplate(EmailTemplateNames.RISK_ALERT, {
+      alertTitle: "Risk Alert Summary — Import Batch",
+      message: "3 risk alerts triggered across 2 monitored accounts during this import.",
+      accountSummaries: [
+        {
+          accountLabel: "Alpha Commodities (*1234)",
+          totalAlerts: 2,
+          lowLiquidityCount: 1,
+          largeOutgoingCount: 1,
+          latestMessage: "Estimated balance dropped below floor",
+          latestReference: "TXN062",
+          latestTriggeredAtWat: "29 Dec 2026 12:30 WAT",
+        },
+        {
+          accountLabel: "Horizon Trading (*5678)",
+          totalAlerts: 1,
+          lowLiquidityCount: 0,
+          largeOutgoingCount: 1,
+          latestMessage: "Outgoing transfer exceeded threshold",
+          latestReference: "HB064",
+          latestTriggeredAtWat: "30 Dec 2026 14:15 WAT",
+        },
+      ],
+      alertsUrl: "http://localhost:3000/alerts",
+    });
+    expect(batchAlertHtml).toContain("Alpha Commodities (*1234)");
+    expect(batchAlertHtml).toContain("Horizon Trading (*5678)");
+    expect(batchAlertHtml).toContain("TXN062");
+    expect(batchAlertHtml).toContain("HB064");
+  });
+
+  it("validates recipient email format and skips invalid emails", async () => {
+    expect(isValidEmail("operator@arktreasury.example")).toBe(true);
+    expect(isValidEmail("not-an-email")).toBe(false);
+    expect(isValidEmail("")).toBe(false);
+
+    const res = await sendTemplatedEmail(
+      "invalid-email",
+      "Test Subject",
+      EmailTemplateNames.WELCOME,
+      { fullName: "Test User", appUrl: "http://localhost:3000/dashboard" },
+    );
+    expect(res.delivered).toBe(false);
   });
 
   it("skips live Resend delivery cleanly in test environment", async () => {

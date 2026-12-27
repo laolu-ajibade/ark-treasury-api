@@ -1,7 +1,8 @@
 import { Prisma } from "@prisma/client";
 import { EmailTemplateNames, getEmailAssetUrls } from "../../../config/constants/email.js";
 import { ALERT_SEVERITY, ALERT_STATUS, RISK_RULE_TYPE } from "../../../config/constants/index.js";
-import { sendTemplatedEmail } from "../../../lib/email.js";
+import { isValidEmail, sendTemplatedEmail } from "../../../lib/email.js";
+import { logger } from "../../../lib/logger.js";
 import { prisma } from "../../../lib/prisma.js";
 import type { TriggeredRiskAlertEmail } from "../../../types/index.js";
 import {
@@ -198,30 +199,76 @@ export async function notifyTriggeredRiskAlerts(
     });
     toEmail = operator?.email ?? null;
   }
-  if (!toEmail) return;
+  if (!toEmail || !isValidEmail(toEmail)) {
+    logger.warn({ to: toEmail }, "risk_alert_email_skipped_invalid_recipient");
+    return;
+  }
 
   const { frontendUrl } = getEmailAssetUrls();
   const alertsUrl = `${frontendUrl}/alerts`;
 
-  for (const alert of alerts) {
-    const isLowLiquidity = alert.ruleType === RISK_RULE_TYPE.LOW_LIQUIDITY;
-    const alertTitle = isLowLiquidity ? "Low liquidity alert" : "Large outgoing transfer alert";
-    const ruleLabel = isLowLiquidity ? "Low Liquidity Floor" : "Large Outgoing Transfer";
+  // Group all triggered alerts in this import by account and send ONE summary email per import.
+  const byAccount = new Map<
+    string,
+    {
+      accountLabel: string;
+      totalAlerts: number;
+      lowLiquidityCount: number;
+      largeOutgoingCount: number;
+      latestMessage: string;
+      latestReference: string;
+      latestTriggeredAt: Date;
+    }
+  >();
 
-    await sendTemplatedEmail(
-      toEmail,
-      `${alertTitle}: ${alert.accountName} (${alert.accountMask})`,
-      EmailTemplateNames.RISK_ALERT,
-      {
-        alertTitle,
-        ruleLabel,
-        accountName: alert.accountName,
-        accountMask: alert.accountMask,
-        message: alert.message,
-        reference: alert.reference,
-        triggeredAtWat: formatUtcToWat(alert.triggeredAt),
-        alertsUrl,
-      },
-    );
+  for (const alert of alerts) {
+    const key = `${alert.accountName}:${alert.accountMask}`;
+    const existing = byAccount.get(key);
+    const isLowLiquidity = alert.ruleType === RISK_RULE_TYPE.LOW_LIQUIDITY;
+
+    if (!existing) {
+      byAccount.set(key, {
+        accountLabel: `${alert.accountName} (${alert.accountMask})`,
+        totalAlerts: 1,
+        lowLiquidityCount: isLowLiquidity ? 1 : 0,
+        largeOutgoingCount: isLowLiquidity ? 0 : 1,
+        latestMessage: alert.message,
+        latestReference: alert.reference,
+        latestTriggeredAt: alert.triggeredAt,
+      });
+    } else {
+      existing.totalAlerts += 1;
+      if (isLowLiquidity) {
+        existing.lowLiquidityCount += 1;
+      } else {
+        existing.largeOutgoingCount += 1;
+      }
+      if (alert.triggeredAt >= existing.latestTriggeredAt) {
+        existing.latestMessage = alert.message;
+        existing.latestReference = alert.reference;
+        existing.latestTriggeredAt = alert.triggeredAt;
+      }
+    }
   }
+
+  const accountSummaries = Array.from(byAccount.values()).map((item) => ({
+    accountLabel: item.accountLabel,
+    totalAlerts: item.totalAlerts,
+    lowLiquidityCount: item.lowLiquidityCount,
+    largeOutgoingCount: item.largeOutgoingCount,
+    latestMessage: item.latestMessage,
+    latestReference: item.latestReference,
+    latestTriggeredAtWat: formatUtcToWat(item.latestTriggeredAt),
+  }));
+
+  const accountCount = accountSummaries.length;
+  const alertCount = alerts.length;
+  const subject = `Ark Treasury Risk Alert Summary: ${alertCount} alert${alertCount === 1 ? "" : "s"} across ${accountCount} account${accountCount === 1 ? "" : "s"}`;
+
+  await sendTemplatedEmail(toEmail, subject, EmailTemplateNames.RISK_ALERT, {
+    alertTitle: "Risk Alert Summary — Import Batch",
+    message: `${alertCount} risk alert${alertCount === 1 ? "" : "s"} triggered across ${accountCount} monitored account${accountCount === 1 ? "" : "s"} during this import.`,
+    accountSummaries,
+    alertsUrl,
+  });
 }

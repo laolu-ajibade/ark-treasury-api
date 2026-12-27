@@ -3,21 +3,43 @@ extends _layout.pug
 block content
   h1(style="margin:0 0 12px 0;font-size:20px;font-weight:700;color:#181C24;")= alertTitle
   p(style="margin:0 0 16px 0;color:#434654;")= message
-  table(role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:16px 0;background-color:#F1F3FF;border:1px solid #C3C5D7;border-radius:8px;")
-    tr
-      td(style="padding:14px 16px;font-size:13px;line-height:20px;")
-        p(style="margin:0 0 6px 0;")
-          strong(style="color:#181C24;") Account: 
-          span(style="color:#434654;") #{accountName} (#{accountMask})
-        p(style="margin:0 0 6px 0;")
-          strong(style="color:#181C24;") Rule: 
-          span(style="color:#434654;")= ruleLabel
-        if reference
+  if accountSummaries && accountSummaries.length
+    each item in accountSummaries
+      table(role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0;background-color:#F1F3FF;border:1px solid #C3C5D7;border-radius:8px;")
+        tr
+          td(style="padding:14px 16px;font-size:13px;line-height:20px;")
+            p(style="margin:0 0 6px 0;")
+              strong(style="color:#181C24;") Account: 
+              span(style="color:#434654;")= item.accountLabel
+            p(style="margin:0 0 6px 0;")
+              strong(style="color:#181C24;") Alerts Triggered: 
+              span(style="color:#434654;") #{item.totalAlerts} (#{item.lowLiquidityCount} Low Liquidity, #{item.largeOutgoingCount} Large Outgoing)
+            p(style="margin:0 0 6px 0;")
+              strong(style="color:#181C24;") Latest Summary: 
+              span(style="color:#434654;")= item.latestMessage
+            if item.latestReference
+              p(style="margin:0 0 6px 0;")
+                strong(style="color:#181C24;") Latest Reference: 
+                code(style="font-family:'SFMono-Regular',Consolas,Menlo,monospace;color:#181C24;")= item.latestReference
+            p(style="margin:0;")
+              strong(style="color:#181C24;") Latest Time (WAT): 
+              span(style="color:#434654;")= item.latestTriggeredAtWat
+  else
+    table(role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:16px 0;background-color:#F1F3FF;border:1px solid #C3C5D7;border-radius:8px;")
+      tr
+        td(style="padding:14px 16px;font-size:13px;line-height:20px;")
           p(style="margin:0 0 6px 0;")
-            strong(style="color:#181C24;") Reference: 
-            code(style="font-family:'SFMono-Regular',Consolas,Menlo,monospace;color:#181C24;")= reference
-        p(style="margin:0;")
-          strong(style="color:#181C24;") Time (WAT): 
-          span(style="color:#434654;")= triggeredAtWat
+            strong(style="color:#181C24;") Account: 
+            span(style="color:#434654;") #{accountName} (#{accountMask})
+          p(style="margin:0 0 6px 0;")
+            strong(style="color:#181C24;") Rule: 
+            span(style="color:#434654;")= ruleLabel
+          if reference
+            p(style="margin:0 0 6px 0;")
+              strong(style="color:#181C24;") Reference: 
+              code(style="font-family:'SFMono-Regular',Consolas,Menlo,monospace;color:#181C24;")= reference
+          p(style="margin:0;")
+            strong(style="color:#181C24;") Time (WAT): 
+            span(style="color:#434654;")= triggeredAtWat
   div(style="margin:22px 0 4px 0;")
     a(href=alertsUrl style="display:inline-block;padding:11px 20px;background-color:#003FB1;color:#FFFFFF;text-decoration:none;font-size:13px;font-weight:600;border-radius:8px;") Review Risk Alerts
