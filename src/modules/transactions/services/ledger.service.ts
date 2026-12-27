@@ -1,4 +1,4 @@
-import type { Prisma } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 import { EmailTemplateNames, getEmailAssetUrls } from "../../../config/constants/email.js";
 import { ALERT_SEVERITY, ALERT_STATUS, RISK_RULE_TYPE } from "../../../config/constants/index.js";
 import { sendTemplatedEmail } from "../../../lib/email.js";
@@ -56,11 +56,21 @@ export async function recomputeAccountLedgerAndAlerts(
 
   const computed = computeRunningBalances(openingBalance, sorted);
 
+  const balanceUpdates: Array<{ id: string; balance: string }> = [];
+  const newAlertRows: Prisma.RiskAlertCreateManyInput[] = [];
+  const existingAlertUpdates: Array<{
+    transactionId: string;
+    ruleType: string;
+    thresholdValue: string;
+    observedValue: string;
+    message: string;
+  }> = [];
+
   for (const row of computed) {
     if (Math.abs(row.estimatedRunningBalance - row.previousRunning) > 0.001) {
-      await tx.transaction.update({
-        where: { id: row.id },
-        data: { estimatedRunningBalance: toDecimalString(row.estimatedRunningBalance) },
+      balanceUpdates.push({
+        id: row.id,
+        balance: toDecimalString(row.estimatedRunningBalance),
       });
     }
 
@@ -70,20 +80,19 @@ export async function recomputeAccountLedgerAndAlerts(
           ? `- ₦${Math.abs(row.estimatedRunningBalance).toLocaleString("en-NG")}`
           : `₦${row.estimatedRunningBalance.toLocaleString("en-NG")}`;
       const lowLiquidityMessage = `${account.entityName} (${account.accountMask}) estimated balance dropped to ${formattedBalance} below floor ₦${liquidityFloor.toLocaleString("en-NG")} (${row.reference}).`;
-      await tx.riskAlert.upsert({
-        where: {
-          accountId_transactionId_ruleType: {
-            accountId,
-            transactionId: row.id,
-            ruleType: RISK_RULE_TYPE.LOW_LIQUIDITY,
-          },
-        },
-        update: {
+      const key = `${row.id}:${RISK_RULE_TYPE.LOW_LIQUIDITY}`;
+
+      if (existingKeys.has(key)) {
+        existingAlertUpdates.push({
+          transactionId: row.id,
+          ruleType: RISK_RULE_TYPE.LOW_LIQUIDITY,
           thresholdValue: toDecimalString(liquidityFloor),
           observedValue: toDecimalString(row.estimatedRunningBalance),
           message: lowLiquidityMessage,
-        },
-        create: {
+        });
+      } else {
+        existingKeys.add(key);
+        newAlertRows.push({
           accountId,
           transactionId: row.id,
           ruleType: RISK_RULE_TYPE.LOW_LIQUIDITY,
@@ -93,9 +102,7 @@ export async function recomputeAccountLedgerAndAlerts(
           observedValue: toDecimalString(row.estimatedRunningBalance),
           message: lowLiquidityMessage,
           triggeredAt: row.transactionTime,
-        },
-      });
-      if (!existingKeys.has(`${row.id}:${RISK_RULE_TYPE.LOW_LIQUIDITY}`)) {
+        });
         newlyTriggered.push({
           accountName: account.entityName,
           accountMask: account.accountMask,
@@ -109,20 +116,19 @@ export async function recomputeAccountLedgerAndAlerts(
 
     if (row.direction === "DEBIT" && row.amount > largeOutgoingThreshold) {
       const largeOutgoingMessage = `${account.entityName} (${account.accountMask}) outgoing transfer of ₦${row.amount.toLocaleString("en-NG")} exceeded threshold ₦${largeOutgoingThreshold.toLocaleString("en-NG")} (${row.reference}).`;
-      await tx.riskAlert.upsert({
-        where: {
-          accountId_transactionId_ruleType: {
-            accountId,
-            transactionId: row.id,
-            ruleType: RISK_RULE_TYPE.LARGE_OUTGOING_TRANSFER,
-          },
-        },
-        update: {
+      const key = `${row.id}:${RISK_RULE_TYPE.LARGE_OUTGOING_TRANSFER}`;
+
+      if (existingKeys.has(key)) {
+        existingAlertUpdates.push({
+          transactionId: row.id,
+          ruleType: RISK_RULE_TYPE.LARGE_OUTGOING_TRANSFER,
           thresholdValue: toDecimalString(largeOutgoingThreshold),
           observedValue: toDecimalString(row.amount),
           message: largeOutgoingMessage,
-        },
-        create: {
+        });
+      } else {
+        existingKeys.add(key);
+        newAlertRows.push({
           accountId,
           transactionId: row.id,
           ruleType: RISK_RULE_TYPE.LARGE_OUTGOING_TRANSFER,
@@ -132,9 +138,7 @@ export async function recomputeAccountLedgerAndAlerts(
           observedValue: toDecimalString(row.amount),
           message: largeOutgoingMessage,
           triggeredAt: row.transactionTime,
-        },
-      });
-      if (!existingKeys.has(`${row.id}:${RISK_RULE_TYPE.LARGE_OUTGOING_TRANSFER}`)) {
+        });
         newlyTriggered.push({
           accountName: account.entityName,
           accountMask: account.accountMask,
@@ -145,6 +149,35 @@ export async function recomputeAccountLedgerAndAlerts(
         });
       }
     }
+  }
+
+  if (balanceUpdates.length > 0) {
+    const values = Prisma.join(balanceUpdates.map((u) => Prisma.sql`(${u.id}, ${u.balance})`));
+    await tx.$executeRaw`
+      UPDATE "ark_treasury"."Transaction" AS t
+      SET "estimatedRunningBalance" = v.bal::decimal
+      FROM (VALUES ${values}) AS v(id, bal)
+      WHERE t.id = v.id
+    `;
+  }
+
+  if (newAlertRows.length > 0) {
+    await tx.riskAlert.createMany({ data: newAlertRows, skipDuplicates: true });
+  }
+
+  for (const upd of existingAlertUpdates) {
+    await tx.riskAlert.updateMany({
+      where: {
+        accountId,
+        transactionId: upd.transactionId,
+        ruleType: upd.ruleType as "LOW_LIQUIDITY" | "LARGE_OUTGOING_TRANSFER",
+      },
+      data: {
+        thresholdValue: upd.thresholdValue,
+        observedValue: upd.observedValue,
+        message: upd.message,
+      },
+    });
   }
 
   invalidateIntelligenceSummaryCache();
