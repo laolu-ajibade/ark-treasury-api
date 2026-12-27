@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { AccountRegistry, Prisma } from "@prisma/client";
 import {
   AUDIT_ACTION,
@@ -198,6 +199,10 @@ export async function ingestEmailExport(params: {
         );
         const existingTxKeys = new Set(existingTxRows.map((t) => `${t.accountId}::${t.reference}`));
 
+        const rawEmailRows: Prisma.RawEmailCreateManyInput[] = [];
+        const exceptionRows: Prisma.ExceptionRecordCreateManyInput[] = [];
+        const transactionRows: Prisma.TransactionCreateManyInput[] = [];
+
         for (const { email, contentHash } of emailItems) {
           if (existingHashes.has(contentHash)) {
             skippedDuplicateCount++;
@@ -214,81 +219,73 @@ export async function ingestEmailExport(params: {
             existingMessageIds.add(email.messageId);
           }
 
-          const rawEmail = await tx.rawEmail.create({
-            data: {
-              batchId: batch.id,
-              messageId: email.messageId,
-              contentHash,
-              fromAddress: email.fromAddress,
-              toAddress: email.toAddress,
-              subject: email.subject,
-              rawDateHeader: email.rawDateHeader,
-              sentAtUtc: email.sentAtUtc,
-              mimeType: email.mimeType,
-              rawTextBody: email.rawTextBody,
-              rawHtmlBody: email.rawHtmlBody,
-              rawHeaders: email.rawHeaders,
-            },
+          const rawEmailId = randomUUID();
+          rawEmailRows.push({
+            id: rawEmailId,
+            batchId: batch.id,
+            messageId: email.messageId,
+            contentHash,
+            fromAddress: email.fromAddress,
+            toAddress: email.toAddress,
+            subject: email.subject,
+            rawDateHeader: email.rawDateHeader,
+            sentAtUtc: email.sentAtUtc,
+            mimeType: email.mimeType,
+            rawTextBody: email.rawTextBody,
+            rawHtmlBody: email.rawHtmlBody,
+            rawHeaders: email.rawHeaders,
           });
 
           const extracted = preExtractedByHash.get(contentHash) ?? extractBankAlertFields(email);
           const partialJson = extracted as unknown as Prisma.InputJsonValue;
 
           if (extracted.isNonTransactionNotice) {
-            await tx.exceptionRecord.create({
-              data: {
-                rawEmailId: rawEmail.id,
-                batchId: batch.id,
-                category: EXCEPTION_CATEGORY.NON_TRANSACTION_NOTICE,
-                status: EXCEPTION_STATUS.OPEN,
-                reason: "Non-transaction service or maintenance notice",
-                extractedPartialJson: partialJson,
-              },
+            exceptionRows.push({
+              rawEmailId,
+              batchId: batch.id,
+              category: EXCEPTION_CATEGORY.NON_TRANSACTION_NOTICE,
+              status: EXCEPTION_STATUS.OPEN,
+              reason: "Non-transaction service or maintenance notice",
+              extractedPartialJson: partialJson,
             });
             quarantinedCount++;
             continue;
           }
 
           if (extracted.isFailedAttempt) {
-            await tx.exceptionRecord.create({
-              data: {
-                rawEmailId: rawEmail.id,
-                batchId: batch.id,
-                category: EXCEPTION_CATEGORY.FAILED_ATTEMPT,
-                status: EXCEPTION_STATUS.OPEN,
-                reason: "Unsuccessful or failed transaction attempt; excluded from balance",
-                extractedPartialJson: partialJson,
-              },
+            exceptionRows.push({
+              rawEmailId,
+              batchId: batch.id,
+              category: EXCEPTION_CATEGORY.FAILED_ATTEMPT,
+              status: EXCEPTION_STATUS.OPEN,
+              reason: "Unsuccessful or failed transaction attempt; excluded from balance",
+              extractedPartialJson: partialJson,
             });
             quarantinedCount++;
             continue;
           }
 
           if (extracted.isForwardOrResend) {
-            await tx.exceptionRecord.create({
-              data: {
-                rawEmailId: rawEmail.id,
-                batchId: batch.id,
-                category: EXCEPTION_CATEGORY.DUPLICATE_OR_RESEND,
-                status: EXCEPTION_STATUS.OPEN,
-                reason: "Forwarded or resent alert email; quarantined to prevent double-counting",
-                extractedPartialJson: partialJson,
-              },
+            exceptionRows.push({
+              rawEmailId,
+              batchId: batch.id,
+              category: EXCEPTION_CATEGORY.DUPLICATE_OR_RESEND,
+              status: EXCEPTION_STATUS.OPEN,
+              reason: "Forwarded or resent alert email; quarantined to prevent double-counting",
+              extractedPartialJson: partialJson,
             });
             quarantinedCount++;
             continue;
           }
 
           if (extracted.parseIssues.length > 0) {
-            await tx.exceptionRecord.create({
-              data: {
-                rawEmailId: rawEmail.id,
-                batchId: batch.id,
-                category: EXCEPTION_CATEGORY.INCOMPLETE_OR_UNREADABLE,
-                status: EXCEPTION_STATUS.OPEN,
-                reason: extracted.parseIssues.join("; "),
-                extractedPartialJson: partialJson,
-              },
+            exceptionRows.push({
+              rawEmailId,
+              batchId: batch.id,
+              category: EXCEPTION_CATEGORY.INCOMPLETE_OR_UNREADABLE,
+              status: EXCEPTION_STATUS.OPEN,
+              reason: extracted.parseIssues.join("; "),
+              extractedPartialJson: partialJson,
             });
             quarantinedCount++;
             continue;
@@ -296,15 +293,13 @@ export async function ingestEmailExport(params: {
 
           const matchedAccount = matchAccountRegistry(accounts, extracted);
           if (!matchedAccount) {
-            await tx.exceptionRecord.create({
-              data: {
-                rawEmailId: rawEmail.id,
-                batchId: batch.id,
-                category: EXCEPTION_CATEGORY.UNMAPPED_ACCOUNT,
-                status: EXCEPTION_STATUS.OPEN,
-                reason: `Unmapped account (${extracted.bankName ?? "Unknown bank"} ${extracted.accountMask ?? "unknown mask"})`,
-                extractedPartialJson: partialJson,
-              },
+            exceptionRows.push({
+              rawEmailId,
+              batchId: batch.id,
+              category: EXCEPTION_CATEGORY.UNMAPPED_ACCOUNT,
+              status: EXCEPTION_STATUS.OPEN,
+              reason: `Unmapped account (${extracted.bankName ?? "Unknown bank"} ${extracted.accountMask ?? "unknown mask"})`,
+              extractedPartialJson: partialJson,
             });
             quarantinedCount++;
             continue;
@@ -317,15 +312,13 @@ export async function ingestEmailExport(params: {
           const txKey = `${matchedAccount.id}::${reference}`;
 
           if (existingTxKeys.has(txKey)) {
-            await tx.exceptionRecord.create({
-              data: {
-                rawEmailId: rawEmail.id,
-                batchId: batch.id,
-                category: EXCEPTION_CATEGORY.DUPLICATE_OR_RESEND,
-                status: EXCEPTION_STATUS.OPEN,
-                reason: `Duplicate transaction reference ${reference} for ${matchedAccount.entityName}`,
-                extractedPartialJson: partialJson,
-              },
+            exceptionRows.push({
+              rawEmailId,
+              batchId: batch.id,
+              category: EXCEPTION_CATEGORY.DUPLICATE_OR_RESEND,
+              status: EXCEPTION_STATUS.OPEN,
+              reason: `Duplicate transaction reference ${reference} for ${matchedAccount.entityName}`,
+              extractedPartialJson: partialJson,
             });
             quarantinedCount++;
             continue;
@@ -333,28 +326,36 @@ export async function ingestEmailExport(params: {
 
           existingTxKeys.add(txKey);
 
-          await tx.transaction.create({
-            data: {
-              accountId: matchedAccount.id,
-              rawEmailId: rawEmail.id,
-              batchId: batch.id,
-              reference,
-              direction,
-              amount: toDecimalString(amount),
-              currency: CURRENCY.NGN,
-              counterparty: extracted.counterparty ?? "Unspecified Counterparty",
-              narration: extracted.narration ?? email.subject,
-              transactionTime,
-              bankReportedBalance:
-                extracted.bankReportedBalance !== null
-                  ? toDecimalString(extracted.bankReportedBalance)
-                  : null,
-              estimatedRunningBalance: "0.00",
-            },
+          transactionRows.push({
+            accountId: matchedAccount.id,
+            rawEmailId,
+            batchId: batch.id,
+            reference,
+            direction,
+            amount: toDecimalString(amount),
+            currency: CURRENCY.NGN,
+            counterparty: extracted.counterparty ?? "Unspecified Counterparty",
+            narration: extracted.narration ?? email.subject,
+            transactionTime,
+            bankReportedBalance:
+              extracted.bankReportedBalance !== null
+                ? toDecimalString(extracted.bankReportedBalance)
+                : null,
+            estimatedRunningBalance: "0.00",
           });
 
           affectedAccountIds.add(matchedAccount.id);
           postedCount++;
+        }
+
+        if (rawEmailRows.length > 0) {
+          await tx.rawEmail.createMany({ data: rawEmailRows });
+        }
+        if (exceptionRows.length > 0) {
+          await tx.exceptionRecord.createMany({ data: exceptionRows });
+        }
+        if (transactionRows.length > 0) {
+          await tx.transaction.createMany({ data: transactionRows });
         }
 
         for (const accountId of affectedAccountIds) {
