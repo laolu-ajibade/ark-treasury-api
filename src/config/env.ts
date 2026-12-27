@@ -21,7 +21,7 @@ const envSchema = z.object({
   GEMINI_KEY_1: z.string().optional(),
   GEMINI_KEY_2: z.string().optional(),
   GEMINI_KEY_3: z.string().optional(),
-  GEMINI_MODEL: z.string().default("gemini-2.5-flash"),
+  GEMINI_MODEL: z.string().default("gemini-3.5-flash-lite"),
   CLOUDFLARE_R2_ACCOUNT_ID: z.string().optional(),
   CLOUDFLARE_R2_ACCESS_KEY: z.string().optional(),
   CLOUDFLARE_R2_SECRET_KEY: z.string().optional(),
