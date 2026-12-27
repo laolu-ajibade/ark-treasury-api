@@ -149,8 +149,9 @@ export async function ingestEmailExport(params: {
         });
         const affectedAccountIds = new Set<string>();
 
-        for (const email of parsedEmails) {
-          const contentHash = email.mimeType.startsWith("image/")
+        const emailItems = parsedEmails.map((email) => ({
+          email,
+          contentHash: email.mimeType.startsWith("image/")
             ? fileHash
             : computeCanonicalEmailHash({
                 messageId: email.messageId,
@@ -158,27 +159,59 @@ export async function ingestEmailExport(params: {
                 subject: email.subject,
                 sentAtUtc: email.sentAtUtc,
                 rawTextBody: email.rawTextBody,
-              });
+              }),
+        }));
 
-          const existingByHash = await tx.rawEmail.findUnique({
-            where: { contentHash },
-            select: { id: true },
-          });
+        const allHashes = Array.from(new Set(emailItems.map((item) => item.contentHash)));
+        const allMessageIds = Array.from(
+          new Set(
+            emailItems
+              .map((item) => item.email.messageId)
+              .filter((id): id is string => Boolean(id)),
+          ),
+        );
 
-          if (existingByHash) {
+        const [existingHashRows, existingMsgRows, existingTxRows] = await Promise.all([
+          allHashes.length > 0
+            ? tx.rawEmail.findMany({
+                where: { contentHash: { in: allHashes } },
+                select: { contentHash: true },
+              })
+            : [],
+          allMessageIds.length > 0
+            ? tx.rawEmail.findMany({
+                where: { messageId: { in: allMessageIds } },
+                select: { messageId: true },
+              })
+            : [],
+          accounts.length > 0
+            ? tx.transaction.findMany({
+                where: { accountId: { in: accounts.map((a) => a.id) } },
+                select: { accountId: true, reference: true },
+              })
+            : [],
+        ]);
+
+        const existingHashes = new Set(existingHashRows.map((r) => r.contentHash));
+        const existingMessageIds = new Set(
+          existingMsgRows.map((r) => r.messageId).filter((id): id is string => Boolean(id)),
+        );
+        const existingTxKeys = new Set(existingTxRows.map((t) => `${t.accountId}::${t.reference}`));
+
+        for (const { email, contentHash } of emailItems) {
+          if (existingHashes.has(contentHash)) {
             skippedDuplicateCount++;
             continue;
           }
 
+          if (email.messageId && existingMessageIds.has(email.messageId)) {
+            skippedDuplicateCount++;
+            continue;
+          }
+
+          existingHashes.add(contentHash);
           if (email.messageId) {
-            const existingByMsgId = await tx.rawEmail.findFirst({
-              where: { messageId: email.messageId },
-              select: { id: true },
-            });
-            if (existingByMsgId) {
-              skippedDuplicateCount++;
-              continue;
-            }
+            existingMessageIds.add(email.messageId);
           }
 
           const rawEmail = await tx.rawEmail.create({
@@ -281,16 +314,9 @@ export async function ingestEmailExport(params: {
           const direction = extracted.direction ?? "DEBIT";
           const amount = extracted.amount ?? 0;
           const transactionTime = extracted.transactionTimeUtc ?? email.sentAtUtc;
+          const txKey = `${matchedAccount.id}::${reference}`;
 
-          const existingTx = await tx.transaction.findFirst({
-            where: {
-              accountId: matchedAccount.id,
-              reference,
-            },
-            select: { id: true },
-          });
-
-          if (existingTx) {
+          if (existingTxKeys.has(txKey)) {
             await tx.exceptionRecord.create({
               data: {
                 rawEmailId: rawEmail.id,
@@ -304,6 +330,8 @@ export async function ingestEmailExport(params: {
             quarantinedCount++;
             continue;
           }
+
+          existingTxKeys.add(txKey);
 
           await tx.transaction.create({
             data: {
@@ -361,7 +389,7 @@ export async function ingestEmailExport(params: {
           },
         });
       },
-      { timeout: 60_000 },
+      { timeout: 120_000, maxWait: 10_000 },
     );
 
     await notifyTriggeredRiskAlerts(triggeredAlerts, params.actor?.email);
