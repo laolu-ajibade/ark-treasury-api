@@ -272,23 +272,13 @@ export async function askIntelligence(params: {
     const msg = error instanceof Error ? error.message : "Gemini unavailable";
     logger.warn({ reason: msg }, "intelligence_deterministic_fallback");
 
-    const topLines = citations
-      .slice(0, 4)
-      .map(
-        (c) =>
-          `• ${c.reference} (${c.accountName}): ${c.direction} ${c.amount} on ${c.timestampWat}`,
-      )
-      .join("\n");
-
-    const fallbackAnswer = [
-      `Based on ${summary.verifiedTransactionCount} verified transactions, total estimated portfolio liquidity is ${formatNgn(summary.totalEstimatedBalance)} (Inflows: ${formatNgn(summary.totalInflows)}, Outflows: ${formatNgn(summary.totalOutflows)}).`,
-      summary.openAlertsCount > 0
-        ? `There are ${summary.openAlertsCount} open risk alerts and ${summary.openExceptionsCount} quarantined exceptions excluded from posted balances.`
-        : `There are ${summary.openExceptionsCount} quarantined exceptions excluded from posted balances.`,
-      topLines
-        ? `Relevant verified transactions:\n${topLines}`
-        : "No matching verified transactions found.",
-    ].join("\n\n");
+    const fallbackAnswer = buildDeterministicAnswer({
+      question: params.question,
+      summary,
+      transactions,
+      alerts,
+      citations,
+    });
 
     return {
       question: params.question,
@@ -297,4 +287,138 @@ export async function askIntelligence(params: {
       sourceMode: "deterministic",
     };
   }
+}
+
+function buildDeterministicAnswer(params: {
+  question: string;
+  summary: Awaited<ReturnType<typeof getPortfolioSummary>>;
+  transactions: Array<{
+    accountId: string;
+    direction: "CREDIT" | "DEBIT";
+    amount: unknown;
+    counterparty: string;
+  }>;
+  alerts: Array<{
+    status: string;
+    ruleType: string;
+    message: string;
+    account: { entityName: string; accountMask: string };
+    transaction: { reference: string } | null;
+  }>;
+  citations: IntelligenceCitation[];
+}): string {
+  const { question, summary, transactions, alerts, citations } = params;
+  const q = question.toLowerCase();
+
+  const mentionedAccounts = summary.accounts.filter((acc) => {
+    const entityWords = acc.entityName.toLowerCase().split(/\s+/);
+    return (
+      entityWords.some((w) => w.length >= 4 && q.includes(w)) ||
+      q.includes(acc.accountMask.replace("*", ""))
+    );
+  });
+  const targetAccounts = mentionedAccounts.length > 0 ? mentionedAccounts : summary.accounts;
+
+  const isAlertQuery =
+    /\b(alert|risk|breach|floor|trigger|threshold|large\s+outgoing|low\s+liquidity)\b/i.test(
+      question,
+    );
+  const isCashFlowOrCounterpartyQuery =
+    /\b(counterpart|inflow|outflow|net\s+cash|cash\s+flow|both\s+accounts|summar)\b/i.test(
+      question,
+    );
+
+  const sections: string[] = [];
+
+  if (isAlertQuery) {
+    const targetNames = new Set(targetAccounts.map((a) => a.entityName.toLowerCase()));
+    const relevantAlerts = alerts.filter((a) =>
+      targetNames.has(a.account.entityName.toLowerCase()),
+    );
+
+    const accountStatusLines = targetAccounts.map((a) => {
+      const breachNote =
+        a.estimatedBalance < a.liquidityFloor
+          ? `below floor (${formatNgn(a.liquidityFloor)})`
+          : `above floor (${formatNgn(a.liquidityFloor)})`;
+      return `• ${a.entityName} (${a.accountMask}): Estimated ${formatNgn(a.estimatedBalance)}, ${breachNote}, ${a.openAlertsCount} open alerts`;
+    });
+
+    sections.push(`Account liquidity & alert status:\n${accountStatusLines.join("\n")}`);
+
+    if (relevantAlerts.length > 0) {
+      const alertLines = relevantAlerts.slice(0, 6).map((a) => {
+        const ref = a.transaction?.reference ? ` [${a.transaction.reference}]` : "";
+        return `• [${a.status}] ${a.ruleType}${ref}: ${a.message}`;
+      });
+      sections.push(`Recent triggered risk alerts:\n${alertLines.join("\n")}`);
+    } else {
+      sections.push("No risk alerts found for the selected scope.");
+    }
+  } else if (isCashFlowOrCounterpartyQuery) {
+    const accountFlowLines = targetAccounts.map((acc) => {
+      const accTx = transactions.filter((t) => t.accountId === acc.id);
+      let inflows = 0;
+      let outflows = 0;
+      for (const tx of accTx) {
+        const amt = Number(tx.amount);
+        if (tx.direction === "CREDIT") inflows = roundMoney(inflows + amt);
+        else outflows = roundMoney(outflows + amt);
+      }
+      const net = roundMoney(inflows - outflows);
+      return `• ${acc.entityName} (${acc.accountMask}): Inflows ${formatNgn(inflows)}, Outflows ${formatNgn(outflows)}, Net ${formatNgn(net)}, Est. Balance ${formatNgn(acc.estimatedBalance)}`;
+    });
+
+    sections.push(
+      `Portfolio net cash flow: ${formatNgn(summary.netCashFlow)} (Inflows: ${formatNgn(summary.totalInflows)}, Outflows: ${formatNgn(summary.totalOutflows)}).\n\nBy account:\n${accountFlowLines.join("\n")}`,
+    );
+
+    const targetIds = new Set(targetAccounts.map((a) => a.id));
+    const scopedTx = transactions.filter((t) => targetIds.has(t.accountId));
+    const inflowMap = new Map<string, { total: number; count: number }>();
+    const outflowMap = new Map<string, { total: number; count: number }>();
+
+    for (const tx of scopedTx) {
+      const map = tx.direction === "CREDIT" ? inflowMap : outflowMap;
+      const prev = map.get(tx.counterparty) ?? { total: 0, count: 0 };
+      map.set(tx.counterparty, {
+        total: roundMoney(prev.total + Number(tx.amount)),
+        count: prev.count + 1,
+      });
+    }
+
+    const formatTop = (map: Map<string, { total: number; count: number }>) =>
+      Array.from(map.entries())
+        .sort((a, b) => b[1].total - a[1].total)
+        .slice(0, 3)
+        .map(([name, s]) => `• ${name}: ${formatNgn(s.total)} (${s.count} tx)`)
+        .join("\n");
+
+    const topIn = formatTop(inflowMap);
+    const topOut = formatTop(outflowMap);
+    if (topIn) sections.push(`Top inflow counterparties:\n${topIn}`);
+    if (topOut) sections.push(`Top outflow counterparties:\n${topOut}`);
+  } else {
+    sections.push(
+      `Based on ${summary.verifiedTransactionCount} verified transactions, total estimated portfolio liquidity is ${formatNgn(summary.totalEstimatedBalance)} (Inflows: ${formatNgn(summary.totalInflows)}, Outflows: ${formatNgn(summary.totalOutflows)}).`,
+    );
+    sections.push(
+      summary.openAlertsCount > 0
+        ? `There are ${summary.openAlertsCount} open risk alerts and ${summary.openExceptionsCount} quarantined exceptions excluded from posted balances.`
+        : `There are ${summary.openExceptionsCount} quarantined exceptions excluded from posted balances.`,
+    );
+  }
+
+  const topLines = citations
+    .slice(0, 4)
+    .map(
+      (c) => `• ${c.reference} (${c.accountName}): ${c.direction} ${c.amount} on ${c.timestampWat}`,
+    )
+    .join("\n");
+
+  if (topLines) {
+    sections.push(`Relevant verified transactions:\n${topLines}`);
+  }
+
+  return sections.join("\n\n");
 }
